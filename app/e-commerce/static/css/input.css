@@ -124,7 +124,6 @@
 }
 .hero-cta-primary:focus-visible,
 .hero-cta-secondary:focus-visible,
-.best-tab:focus-visible,
 .best-add:focus-visible,
 .best-arrow:focus-visible,
 .category-card:focus-visible {
@@ -153,40 +152,6 @@
   font-size: 1.35rem;
   font-weight: 700;
   margin-top: 0.25rem;
-}
-.best-tabs {
-  display: flex;
-  gap: 0.5rem;
-  overflow-x: auto;
-  max-width: 100%;
-  padding-bottom: 0.25rem;
-  scrollbar-width: none;
-}
-.best-tabs::-webkit-scrollbar {
-  display: none;
-}
-.best-tab {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0.5rem 0.95rem;
-  border-radius: 0.75rem;
-  font-weight: 700;
-  font-size: 0.85rem;
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-card);
-  color: var(--text-main);
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
-}
-.best-tab:hover {
-  border-color: var(--border-focus);
-}
-.best-tab-active {
-  background-color: var(--tab-active-bg);
-  color: var(--tab-active-text);
-  border-color: var(--tab-active-bg);
 }
 .best-scroll-wrap {
   position: relative;

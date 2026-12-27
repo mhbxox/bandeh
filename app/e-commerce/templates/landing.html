@@ -129,12 +129,6 @@
       <span class="hero-eyebrow">منتخب امروز</span>
       <h2 class="best-title theme-text-main">پرفروش‌های {{ site.settings.site_title }}</h2>
     </div>
-    <nav class="best-tabs" aria-label="دسته‌بندی پرفروش‌ها">
-      {% for cat in categories[:5] %}
-      <a href="/category/{{ cat.name }}" hx-get="/category/{{ cat.name }}" hx-target="main" hx-push-url="true"
-         class="best-tab{% if loop.first %} best-tab-active{% endif %}">{{ cat.name }}</a>
-      {% endfor %}
-    </nav>
   </div>
 
   <div class="best-scroll-wrap">

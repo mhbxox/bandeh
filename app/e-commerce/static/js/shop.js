@@ -214,17 +214,17 @@
     var isRound = button.classList.contains("rounded-full");
     var wrap = document.createElement("div");
     wrap.className = isRound
-      ? "flex items-center gap-0.5 rounded-full border theme-border theme-bg-card-subtle shrink-0 select-none"
-      : "flex items-center gap-0.5 rounded-xl border theme-border theme-bg-card-subtle shrink-0 select-none";
+      ? "inline-flex items-center gap-0 px-0.5 rounded-full border theme-border theme-bg-card-subtle shrink-0 select-none"
+      : "inline-flex items-center gap-0 px-0.5 rounded-xl border theme-border theme-bg-card-subtle shrink-0 select-none";
     wrap.setAttribute("data-stepper-for", id);
     var minus = document.createElement("button");
     minus.type = "button";
     minus.className =
-      "min-h-[36px] min-w-[36px] flex items-center justify-center rounded-full theme-btn-secondary text-base font-bold";
+      "h-8 w-8 min-h-[32px] min-w-[32px] flex items-center justify-center rounded-full theme-btn-secondary text-sm font-bold";
     minus.textContent = "−";
     minus.setAttribute("aria-label", "کاهش تعداد");
     var label = document.createElement("span");
-    label.className = "min-w-[24px] text-center text-sm font-bold";
+    label.className = "min-w-[18px] text-center text-xs font-bold";
     label.textContent = toPersianDigits(getDraftQty(id));
     var plus = document.createElement("button");
     plus.type = "button";

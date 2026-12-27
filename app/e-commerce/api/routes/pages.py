@@ -480,7 +480,7 @@ async def web_manifest(directus: DirectusClientDep) -> Response:
     suffix = settings.get("title_suffix") or ""
     name = f"{title} | {suffix}" if suffix else title
     manifest = {
-        "background_color": "#121110",
+        "background_color": "#FAF6F0",
         "categories": ["shopping"],
         "description": settings.get("site_tagline") or "",
         "dir": "rtl",
@@ -511,7 +511,7 @@ async def web_manifest(directus: DirectusClientDep) -> Response:
         "scope": "/",
         "short_name": title,
         "start_url": "/",
-        "theme_color": "#121110",
+        "theme_color": "#FAF6F0",
     }
     response = Response(
         content=json.dumps(manifest, ensure_ascii=False),

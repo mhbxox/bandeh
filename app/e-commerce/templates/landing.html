@@ -2,93 +2,77 @@
 {% from "_condition_label.html" import condition_label %}
 {% from "_category_icon.html" import category_icon %}
 {% block title %}{{ site.settings.site_title }}{% if site.settings.title_suffix %} | {{ site.settings.title_suffix }}{% endif %}{% endblock %}
+
+{% block head %}
+<link rel="preload" as="image" href="/static/img/hero-shop.webp" type="image/webp" fetchpriority="high">
+{% endblock %}
+
+{% macro trust_icon(title) -%}
+{% set t = (title or '') %}
+{% if 'اصالت' in t or 'ضمانت' in t %}
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3l7 3v5c0 4.4-3 8.3-7 9.5C8 19.3 5 15.4 5 11V6l7-3zM9 12l2 2 4-4"/>
+</svg>
+{% elif 'گارانتی' in t %}
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4z"/>
+</svg>
+{% elif 'ارسال' in t or 'تحویل' in t %}
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 6h11v10H3zM14 9h4l3 3v4h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+</svg>
+{% elif 'پرداخت' in t %}
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 10V8a6 6 0 0 1 12 0v2M5 10h14v10H5z"/>
+</svg>
+{% elif 'پشتیبانی' in t or 'مشاوره' in t %}
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 12a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-2v-5h4M4 13v3a2 2 0 0 0 2 2h2v-5H4"/>
+</svg>
+{% else %}
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3l7 3v5c0 4.4-3 8.3-7 9.5C8 19.3 5 15.4 5 11V6l7-3z"/>
+</svg>
+{% endif %}
+{%- endmacro %}
+
 {% block content %}
-<!-- Landing page: Mobile-first & Desktop-responsive
-     Amber accent: #d97706, dark theme default, light theme supported.
+<!-- Landing page: warm, familiar shopfront. Mobile-first.
      Structure:
-     1. Hero card: big product photo and text side-by-side on desktop.
-     2. Category cards: trust-badge card design with icon circle and no photos, up to 4 in a row, with a More button.
-     3. Best seller rows: multi-column grid on desktop.
-     4. Trust badges: 2-col on mobile, 4-col on desktop. -->
+     1. Hero: bright product photo, headline, CTA to categories.
+     2. Categories: neat 3-column grid of neutral icon cards.
+     3. Best sellers: category tabs + horizontal product cards.
+     4. Trust badges: guarantee + authenticity.
+     5. Instagram/MCP boxes: compact, at the bottom above the footer.
+     All text, products and categories stay dynamic from Directus. -->
 
-<!-- 0. PROMO BOXES — above the hero, MCP first, Instagram second.
-     Every text and link comes from Directus (site_settings); the MCP
-     link is a TEST value until the real MCP server is deployed. -->
-<section class="mb-6 lg:mb-8 space-y-3" aria-label="هوش مصنوعی و اینستاگرام">
-  {% if site.settings.mcp_enabled %}
-  <div class="theme-bg-card theme-border border rounded-3xl p-5 sm:p-6 lg:p-7">
-    <h2 class="text-lg sm:text-xl lg:text-2xl font-black theme-text-main leading-snug mb-2">{{ site.settings.mcp_title }}</h2>
-    <p class="text-xs sm:text-sm theme-text-muted leading-relaxed mb-4">{{ site.settings.mcp_text }}</p>
-    <div class="flex flex-wrap items-center gap-2">
-      <button type="button"
-              data-copy-text="{{ site.settings.mcp_url }}"
-              class="theme-btn-accent font-bold rounded-xl px-4 py-2.5 text-xs sm:text-sm min-h-[44px]">
-        کپی لینک اتصال
-      </button>
-      <a href="{{ site.settings.mcp_chatgpt_url }}" target="_blank" rel="noopener"
-         class="theme-btn-secondary font-bold rounded-xl px-4 py-2.5 text-xs sm:text-sm min-h-[44px] inline-flex items-center">
-        باز کردن ChatGPT
-      </a>
-      <a href="{{ site.settings.mcp_gemini_url }}" target="_blank" rel="noopener"
-         class="theme-btn-secondary font-bold rounded-xl px-4 py-2.5 text-xs sm:text-sm min-h-[44px] inline-flex items-center">
-        باز کردن Gemini
-      </a>
-      <a href="/mcp-guide"
-         hx-get="/mcp-guide"
-         hx-target="main"
-         hx-push-url="true"
-         class="text-xs sm:text-sm font-semibold theme-accent hover:underline px-1 py-2">
-        بیشتر بدانید — نحوه وصل کردن ←
-      </a>
-    </div>
-  </div>
-  {% endif %}
-  <div class="theme-bg-card theme-border border rounded-3xl p-5 sm:p-6 lg:p-7">
-    <h2 class="text-lg sm:text-xl lg:text-2xl font-black theme-text-main leading-snug mb-2">{{ site.settings.instagram_title }}</h2>
-    <p class="text-xs sm:text-sm theme-text-muted leading-relaxed mb-4">{{ site.settings.instagram_text }}</p>
-    <a href="{{ site.settings.instagram_url }}" target="_blank" rel="noopener"
-       class="theme-btn-secondary font-bold rounded-xl px-4 py-2.5 text-xs sm:text-sm min-h-[44px] inline-flex items-center">
-      اینستاگرام ما
-    </a>
-  </div>
-</section>
-
-<!-- 1. HERO — split layout, trust-first pattern (reference: Momtaz Kala).
-     Text stays dynamic from Directus (hero_title / hero_subtitle);
-     only the layout is fixed. No slider: one honest hero, no dead controls. -->
-<section class="mb-8 lg:mb-12" aria-label="پیشنهاد ویژه">
-  <div class="hero-split theme-bg-card theme-border border rounded-3xl overflow-hidden shadow-2xl">
+<!-- 1. HERO -->
+<section id="hero" class="mb-8 lg:mb-12" aria-label="خرید مطمئن">
+  <div class="hero-split theme-bg-card theme-border border rounded-2xl theme-card-shadow">
     <div class="hero-split-text">
-      <span class="hero-eyebrow theme-accent">پیشنهاد ویژه این هفته</span>
+      <span class="hero-eyebrow">خرید مطمئن از فروشگاه</span>
       <h1 class="hero-title theme-text-main">{{ site.settings.hero_title }}</h1>
       <p class="hero-subtitle theme-text-muted">{{ site.settings.hero_subtitle }}</p>
       <div class="hero-ctas">
-        <a href="#products" class="hero-cta-primary theme-btn-accent">مشاهده محصولات</a>
         <a href="/categories" hx-get="/categories" hx-target="main" hx-push-url="true"
-           class="hero-cta-secondary theme-btn-secondary">بهترین انتخاب کدام است؟</a>
+           class="hero-cta-primary theme-btn-accent">مشاهده دسته‌بندی‌ها</a>
+        <a href="#products" class="hero-cta-secondary theme-btn-secondary">پرفروش‌های فروشگاه</a>
       </div>
       <ul class="hero-trust theme-text-muted">
-        <li>مشاوره رایگان</li>
         <li>ضمانت اصالت کالا</li>
-        <li>ارسال به سراسر کشور</li>
+        <li>گارانتی معتبر</li>
       </ul>
     </div>
     <div class="hero-split-media">
-      <img src="/static/img/product-tv.jpg" alt="{{ site.settings.hero_title }}">
-      <div class="hero-badge theme-bg-card theme-border border">
-        <strong class="theme-text-main">لوازم خانگی اصل</strong>
-        <span class="theme-text-muted">از اقتصادی تا حرفه‌ای</span>
-      </div>
+      <img src="/static/img/hero-shop.webp" alt="ویترین فروشگاه {{ site.settings.site_title }}" width="780" height="488" fetchpriority="high" decoding="async">
     </div>
   </div>
 </section>
 
-<!-- 2. CATEGORIES SECTION -->
+<!-- 2. CATEGORIES -->
 <section id="categories" class="mb-9 lg:mb-14" aria-label="دسته‌بندی‌های کالا">
   <div class="flex items-center justify-between mb-4 px-1">
-    <h2 class="text-base sm:text-lg lg:text-xl font-bold theme-text-main">
-      دسته‌بندی‌ها
-    </h2>
+    <h2 class="text-lg sm:text-xl font-bold theme-text-main">دسته‌بندی محصولات</h2>
     <a href="/categories"
        hx-get="/categories"
        hx-target="main"
@@ -98,43 +82,39 @@
     </a>
   </div>
 
-  <!-- Category boxes: trust-badge card look, rounded dark card with small icon circle on top,
-       laid out side-by-side with flex, up to 4 in a row, with a More button -->
-  <div id="categories-list" class="flex flex-wrap gap-2.5 sm:gap-3 lg:gap-4">
+  <div id="categories-list" class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
     {% for cat in categories %}
     {% set cat_count = products | selectattr('category', 'equalto', cat.name) | list | length %}
-    {% set is_extra = loop.index > 4 %}
+    {% set is_extra = loop.index > 6 %}
     <a href="/category/{{ cat.name }}"
        hx-get="/category/{{ cat.name }}"
        hx-target="main"
        hx-push-url="true"
-       class="{% if is_extra %}category-extra hidden{% endif %} flex-1 min-w-[95px] sm:min-w-[120px] max-w-[calc(33.333%-0.5rem)] sm:max-w-[calc(25%-0.6rem)] lg:max-w-[calc(20%-0.8rem)] theme-bg-card theme-border border rounded-2xl p-3.5 sm:p-4 flex flex-col items-center justify-center text-center group hover:border-amber-500/50 transition-colors">
-      <!-- Icon Circle on Top: CMS icon when set, else a name-based SVG -->
-      <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full theme-bg-card-subtle flex items-center justify-center mb-2 theme-accent group-hover:scale-105 transition-transform">
+       class="category-card{% if is_extra %} category-extra hidden{% endif %} theme-bg-card theme-border border rounded-xl p-3 flex flex-col items-center text-center group">
+      <div class="w-10 h-10 rounded-full theme-bg-accent-soft flex items-center justify-center mb-2 theme-accent">
         {{ category_icon(cat) }}
       </div>
-
-      <!-- Title & Item Count -->
-      <span class="block font-bold text-xs sm:text-sm theme-text-main truncate w-full group-hover:theme-accent transition-colors" title="{{ cat.name }}">
+      <span class="block font-bold text-xs sm:text-sm theme-text-main leading-snug line-clamp-2 w-full" title="{{ cat.name }}">
         {{ cat.name }}
       </span>
-      <span class="block text-[11px] theme-text-muted mt-0.5">
+      <span class="block text-[11px] theme-text-muted mt-1">
         {{ cat_count | persian_digits }} کالا
       </span>
     </a>
     {% endfor %}
   </div>
 
-  {% if categories | length > 4 %}
+  {% if categories | length > 6 %}
   <div class="mt-3.5 text-center">
     <button type="button"
             id="toggle-more-categories"
             data-toggle-more="category-extra"
             data-label-more="مشاهده بیشتر دسته‌ها"
             data-label-less="بستن دسته‌ها"
-            class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold theme-btn-secondary hover:theme-bg-card-subtle transition-colors min-h-[38px]">
+            aria-expanded="false"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold theme-btn-secondary transition-colors min-h-[44px]">
       <span>مشاهده بیشتر دسته‌ها</span>
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
       </svg>
     </button>
@@ -142,13 +122,11 @@
   {% endif %}
 </section>
 
-<!-- 3. BEST SELLERS — horizontal scroll row with category tabs
-     (reference pattern: Momtaz Kala "پرفروش‌ها"). Products and
-     categories stay dynamic from Directus; tabs link to category pages. -->
+<!-- 3. BEST SELLERS -->
 <section id="products" class="mb-10 lg:mb-16" aria-label="پرفروش‌ترین کالاها">
   <div class="best-head">
     <div>
-      <span class="hero-eyebrow theme-accent">منتخب امروز</span>
+      <span class="hero-eyebrow">منتخب امروز</span>
       <h2 class="best-title theme-text-main">پرفروش‌های {{ site.settings.site_title }}</h2>
     </div>
     <nav class="best-tabs" aria-label="دسته‌بندی پرفروش‌ها">
@@ -162,24 +140,39 @@
   <div class="best-scroll-wrap">
     <div id="best-scroll" class="best-scroll">
       {% for p in products %}
+      {% set prod_img = '' %}
       {% if p.image_path %}
-        {% set prod_img = '/static/img/' ~ p.image_path %}
-      {% elif 'fridge' in p.name.lower() or 'یخچال' in p.name %}
-        {% set prod_img = '/static/img/product-fridge.jpg' %}
-      {% elif 'tv' in p.name.lower() or 'تلویزیون' in p.name %}
-        {% set prod_img = '/static/img/product-tv.jpg' %}
-      {% elif 'wash' in p.name.lower() or 'لباسشویی' in p.name %}
-        {% set prod_img = '/static/img/product-washer.jpg' %}
+      {% if p.image_path.startswith('/') or '://' in p.image_path %}
+      {% set prod_img = p.image_path %}
       {% else %}
-        {% set prod_img = '/static/img/product-fridge.jpg' %}
+      {% set prod_img = '/static/img/' ~ p.image_path %}
+      {% endif %}
       {% endif %}
       <article class="best-card theme-bg-card theme-border border">
         {% if p.id %}
         <a href="/products/{{ p.id }}" hx-get="/products/{{ p.id }}" hx-target="main" hx-push-url="true" class="best-card-img">
-          <img src="{{ prod_img }}" alt="{{ p.name }}" loading="lazy">
+          {% if prod_img %}
+          <img src="{{ prod_img }}" alt="{{ p.name }}" width="480" height="360" loading="lazy" decoding="async">
+          {% else %}
+          <div class="best-card-media-empty" aria-hidden="true">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 8h12l1 12H5L6 8zM9 8V6a3 3 0 0 1 6 0v2"/>
+            </svg>
+          </div>
+          {% endif %}
         </a>
         {% else %}
-        <div class="best-card-img"><img src="{{ prod_img }}" alt="{{ p.name }}" loading="lazy"></div>
+        <div class="best-card-img">
+          {% if prod_img %}
+          <img src="{{ prod_img }}" alt="{{ p.name }}" width="480" height="360" loading="lazy" decoding="async">
+          {% else %}
+          <div class="best-card-media-empty" aria-hidden="true">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 8h12l1 12H5L6 8zM9 8V6a3 3 0 0 1 6 0v2"/>
+            </svg>
+          </div>
+          {% endif %}
+        </div>
         {% endif %}
         <div class="best-card-body">
           {% if p.id %}
@@ -197,7 +190,7 @@
               {% if cp.unit %}<span class="theme-text-muted">{{ cp.unit }}</span>{% endif %}
               <span class="theme-text-muted">تومان</span>
             </div>
-            <button type="button" class="best-add theme-btn-secondary" data-add-to-cart
+            <button type="button" class="best-add theme-btn-accent" data-add-to-cart
                     data-product-id="{% if p.id %}{{ p.id }}{% else %}sample-{{ loop.index }}{% endif %}"
                     data-product-name="{{ p.name }}" aria-label="افزودن به سبد">+</button>
           </div>
@@ -210,21 +203,76 @@
   </div>
 </section>
 
-<!-- 4. TRUST BADGES (2-col mobile, 4-col desktop) — from the CMS.
-     An empty badge list hides the whole section. -->
-{% if site.trust_badges %}
-<section class="mb-10 lg:mb-16" aria-label="خدمات و ضمانت">
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-center">
+<!-- 4. TRUST BADGES -->
+<section id="trust" class="mb-10 lg:mb-14" aria-label="خرید با خیال راحت">
+  <h2 class="text-lg sm:text-xl font-bold theme-text-main mb-4 px-1">خرید با خیال راحت</h2>
+  {% if site.trust_badges %}
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
     {% for badge in site.trust_badges %}
-    <div class="theme-bg-card theme-border border rounded-2xl p-4 flex flex-col items-center">
-      <div class="w-8 h-8 rounded-full theme-bg-card-subtle flex items-center justify-center mb-2">
-        <span class="theme-accent text-sm">{{ badge.icon }}</span>
+    <div class="theme-bg-card theme-border border rounded-xl p-3.5 flex flex-col items-center text-center">
+      <div class="w-10 h-10 rounded-full theme-bg-accent-soft flex items-center justify-center mb-2 theme-accent">
+        {{ trust_icon(badge.title) }}
       </div>
       <div class="font-bold mb-1 text-sm theme-text-main">{{ badge.title }}</div>
-      <div class="theme-text-muted text-xs">{{ badge.text }}</div>
+      <div class="theme-text-muted text-xs leading-relaxed">{{ badge.text }}</div>
     </div>
     {% endfor %}
   </div>
+  {% else %}
+  <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 theme-bg-card theme-border border rounded-xl p-4 text-sm theme-text-main">
+    <span class="inline-flex items-center gap-2">
+      <span class="theme-accent"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3l7 3v5c0 4.4-3 8.3-7 9.5C8 19.3 5 15.4 5 11V6l7-3zM9 12l2 2 4-4"/></svg></span>
+      ضمانت اصالت کالا
+    </span>
+    <span class="inline-flex items-center gap-2">
+      <span class="theme-accent"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4z"/></svg></span>
+      گارانتی معتبر
+    </span>
+  </div>
+  {% endif %}
 </section>
-{% endif %}
+
+<!-- 5. INSTAGRAM + MCP (moved below the storefront sections; compact).
+     MCP stays in the template and is shown only when mcp_enabled is true
+     in Directus — it is switched off for now, not removed. -->
+<section class="mb-4 lg:mb-6 space-y-3" aria-label="ارتباط با فروشگاه">
+  {% if site.settings.mcp_enabled %}
+  <div class="theme-bg-card-subtle theme-border border rounded-xl p-4">
+    <h2 class="text-sm font-bold theme-text-main leading-snug mb-1">{{ site.settings.mcp_title }}</h2>
+    <p class="text-xs theme-text-muted leading-relaxed mb-3">{{ site.settings.mcp_text }}</p>
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button"
+              data-copy-text="{{ site.settings.mcp_url }}"
+              class="theme-btn-accent font-bold rounded-lg px-3 py-2 text-xs min-h-[44px]">
+        کپی لینک اتصال
+      </button>
+      <a href="{{ site.settings.mcp_chatgpt_url }}" target="_blank" rel="noopener"
+         class="theme-btn-secondary font-semibold rounded-lg px-3 py-2 text-xs min-h-[44px] inline-flex items-center">
+        باز کردن ChatGPT
+      </a>
+      <a href="{{ site.settings.mcp_gemini_url }}" target="_blank" rel="noopener"
+         class="theme-btn-secondary font-semibold rounded-lg px-3 py-2 text-xs min-h-[44px] inline-flex items-center">
+        باز کردن Gemini
+      </a>
+      <a href="/mcp-guide"
+         hx-get="/mcp-guide"
+         hx-target="main"
+         hx-push-url="true"
+         class="text-xs font-semibold theme-accent hover:underline px-1 py-2">
+        بیشتر بدانید — نحوه وصل کردن ←
+      </a>
+    </div>
+  </div>
+  {% endif %}
+  <div class="theme-bg-card-subtle theme-border border rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="min-w-0 flex-1">
+      <h2 class="text-sm font-bold theme-text-main leading-snug mb-1">{{ site.settings.instagram_title }}</h2>
+      <p class="text-xs theme-text-muted leading-relaxed">{{ site.settings.instagram_text }}</p>
+    </div>
+    <a href="{{ site.settings.instagram_url }}" target="_blank" rel="noopener"
+       class="theme-btn-secondary font-semibold rounded-lg px-3 py-2 text-xs min-h-[44px] inline-flex items-center shrink-0">
+      اینستاگرام ما
+    </a>
+  </div>
+</section>
 {% endblock %}

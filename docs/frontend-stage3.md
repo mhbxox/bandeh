@@ -1,7 +1,7 @@
 # Frontend stage 3: my orders, search and trust pages
 
-The last frontend stage. Mobile-first, stage 1 design system, dark default,
-light toggle.
+The last frontend stage. Mobile-first, stage 1 design system, warm cream
+light default, dark complement toggle.
 
 ## My orders
 

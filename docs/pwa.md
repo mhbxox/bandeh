@@ -21,8 +21,8 @@ even on a slow connection. It is three small additions, not a new stack:
 
 ## What was built
 
-- Manifest + 4 icons (192, 512, 512 maskable, 180 Apple touch), dark
-  background #121110 with an amber G — the shop's own colors.
+- Manifest + 4 icons (192, 512, 512 maskable, 180 Apple touch), warm cream
+  background #FAF6F0 with an amber G — the shop's own colors.
 - Service worker served from the site root (`/sw.js`). Root matters: a
   worker under `/static/` could only control `/static/*`, so the routes
   `/sw.js` and `/manifest.webmanifest` were added in `api/routes/pages.py`,

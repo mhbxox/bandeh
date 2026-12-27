@@ -21,9 +21,10 @@ Read this skill FIRST, before changing any file. Repo docs in `docs/` are the de
 
 ## Design
 
-- Mobile-first, light AND dark themes, dark default. No animation. No dropdown menus if avoidable.
-- The layout must match the Craftbyte reference (`/tmp/design-refs/01-craftbyte-dark-mobile.jpg`): photo hero card, category photo tiles in a row, best-seller rows (thumbnail, name, price, star rating, round + button), fixed bottom nav (Shop, Categories, Wishlist, Account). THE COLOR DOES NOT MATTER — the amber accent stays; fix the structure, not the palette.
-- Product photos live in `app/e-commerce/static/img/` (hero-fridge.jpg, product-fridge.jpg, product-tv.jpg, product-washer.jpg). Never ship a grey placeholder.
+- Mobile-first. سایت از هر دو تم روشن و تیره پشتیبانی می‌کند، اما تم پیش‌فرض، تم روشن کرم گرم (`#FAF6F0`) با متن قهوه‌ای تیره است؛ تم تیره (ذغالی گرم `#161310`) به‌صورت مکمل و اختیاری از طریق دکمه تغییر تم در دسترس می‌ماند. No dropdown menus if avoidable.
+- پالت ثابت است (توکن‌ها در `base.html`): پس‌زمینه کرم گرم `#FAF6F0`، کارت سفید، متن اسپرسو `#2C221A`، لهجه نارنجی کهربایی — در تم روشن برای کنتراست WCAG AA از `#C25E00` برای دکمه اصلی و `#B45309` برای قیمت و متن لهجه و از `#D97706` فقط برای جزئیات غیرمتنی. انیمیشن‌های نمایشی، ورود هنگام اسکرول، پارالاکس و اسلایدر خودکار ممنوع‌اند؛ تنها گذارهای ملایم (`transition-colors` تا ۱۵۰ms) برای تغییر حالت دکمه‌ها و هاور با احترام به `prefers-reduced-motion` مجاز است.
+- The layout follows the familiar shopfront / Craftbyte structure (photo hero card, category tiles, best-seller row with thumbnail/name/price/round + button, fixed bottom nav: Shop, Categories, Cart, Account — no Wishlist). برای حفظ تمرکز فروشگاهی، اولین بخش زیر هدر در موبایل حتماً هیرو است؛ باکس‌های معرفی و شبکه‌های اجتماعی (MCP و اینستاگرام) پایین صفحه و بالای فوتر می‌آیند. باکس MCP در قالب می‌ماند و فقط با `site_settings.mcp_enabled` در Directus خاموش/روشن می‌شود (فعلاً خاموش است).
+- Product photos live in `app/e-commerce/static/img/`: تمامی تصاویر محصول باید واقعی، روشن، دسته‌خنثی و دارای مجوز تجاری معتبر با فرمت WebP باشند؛ استفاده از تصاویر تستی نامربوط (یخچال/تلویزیون) به‌عنوان fallback ممنوع است و در نبود عکس، صرفاً یک placeholder مینیمال هم‌خانواده پالت نمایش داده می‌شود. Hero image: `static/img/hero-shop.webp` (≤۶۰KB). فونت فارسی `Vazirmatn` (subset) به‌صورت self-host در `static/fonts/` است.
 
 ## Data and money
 

@@ -6,7 +6,19 @@ module.exports = {
     "./app/e-commerce/static/js/**/*.js",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        sans: [
+          "Vazirmatn",
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Tahoma",
+          "sans-serif",
+        ],
+      },
+    },
   },
   plugins: [],
 }

@@ -272,8 +272,11 @@ FALLBACK_SITE_CONTENT: SiteContent = {
     "settings": {
         "site_title": "گنابِی",
         "site_tagline": "ضمانت اصالت و ارسال مستقیم با بهترین قیمت",
-        "hero_title": "خانه‌ی مدرن، زندگی بهتر",
-        "hero_subtitle": "وسایل ضروری مدرن برای هر لحظه از روز",
+        "hero_title": "خرید مطمئن، با ضمانت اصالت کالا",
+        "hero_subtitle": (
+            "مجموعه‌ای انتخاب‌شده از کالاهای باکیفیت"
+            " با قیمت شفاف و ارسال سریع به سراسر کشور."
+        ),
         "title_suffix": "فروشگاه لوازم خانگی",
         "enamad_seal_id": "8856743",
         "enamad_seal_code": "S6nwLjmqnP9H84VIqFaj0olAcSxyVyo3",
@@ -304,10 +307,10 @@ FALLBACK_SITE_CONTENT: SiteContent = {
         "instagram_url": "https://instagram.com/genabay",
     },
     "trust_badges": [
-        {"title": "ضمانت اصالت", "text": "کالا با ضمانت‌نامه‌ی معتبر", "icon": "✦"},
-        {"title": "ارسال سریع", "text": "تحویل درب منزل", "icon": "🚚"},
-        {"title": "پرداخت امن", "text": "درگاه بانکی معتبر", "icon": "🔒"},
-        {"title": "مهلت بازگشت", "text": "۷ روز ضمانت بازگشت", "icon": "↺"},
+        {"title": "ضمانت اصالت کالا", "text": "تضمین اصل بودن تمامی محصولات", "icon": ""},
+        {"title": "گارانتی معتبر", "text": "پشتیبانی و خدمات پس از فروش واقعی", "icon": ""},
+        {"title": "ارسال مطمئن", "text": "بسته‌بندی ایمن و ارسال به سراسر کشور", "icon": ""},
+        {"title": "پشتیبانی پاسخگو", "text": "راهنمایی صادقانه پیش از خرید", "icon": ""},
     ],
     "legal_pages": [
         {"slug": "terms", "title": "قوانین و مقررات", "body": "", "is_active": True},

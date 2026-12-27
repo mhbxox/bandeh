@@ -1,7 +1,7 @@
 # Purchase path (stage 2)
 
 The full way a buyer goes from a cart to a paid order. Mobile-first, stage 1
-design system, dark default, light toggle.
+design system, warm cream light default, dark complement toggle.
 
 ## The flow
 

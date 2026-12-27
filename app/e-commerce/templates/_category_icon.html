@@ -1,37 +1,46 @@
-{# Category icon macro: a CMS icon when the editor set one, else an
-   SVG picked by the category name (the old hardcoded choice, kept as
-   the fallback). Call: {{ category_icon(cat) }} where cat has
-   .name and .icon (None when unset). #}
+{# Category icon macro: a CMS icon when the editor set one, else a clean
+   line SVG chosen by generic category keywords (fashion and shop words,
+   not tied to one product line). Call: {{ category_icon(cat) }} where
+   cat has .name and .icon (None when unset). #}
 {% macro category_icon(cat) -%}
+{% set name = (cat.name or '') | lower %}
 {% if cat.icon %}
-<span class="text-lg leading-none">{{ cat.icon }}</span>
-{% elif 'fridge' in cat.name.lower() or 'یخچال' in cat.name or 'فریزر' in cat.name %}
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zm0 8h12M9 5v2m0 7v3"/>
+<span class="text-lg leading-none" aria-hidden="true">{{ cat.icon }}</span>
+{% elif 'کفش' in name or 'کتانی' in name or 'بوت' in name or 'صندل' in name or 'shoe' in name or 'sneaker' in name or 'boot' in name %}
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 16.5h18v2.2H3zM3 16.5l1.4-4.2 4.1-2.1 2.9 2.4c1 .8 2.3 1.4 3.7 1.6l4.3.6c1.1.2 1.9 1.1 1.9 2.2"/>
 </svg>
-{% elif 'wash' in cat.name.lower() or 'لباسشویی' in cat.name or 'شستشو' in cat.name %}
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-7 14a5 5 0 100-10 5 5 0 000 10zm-4-10h.01M16 7h.01"/>
+{% elif 'پوشاک' in name or 'لباس' in name or 'مانتو' in name or 'شلوار' in name or 'پیراهن' in name or 'تی‌شرت' in name or 'تیشرت' in name or 'clothing' in name or 'shirt' in name %}
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 5a2 2 0 1 0-2-2M9 4.5h6l5.5 4-2.2 2.6L16 9.6V20H8V9.6l-2.3 1.5L3.5 8.5 9 4.5"/>
 </svg>
-{% elif 'tv' in cat.name.lower() or 'تلویزیون' in cat.name or 'صوتی' in cat.name or 'صدا' in cat.name %}
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 4l5 4 5-4M4 8h16a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2v-8a2 2 0 012-2z"/>
+{% elif 'کیف' in name or 'کوله' in name or 'bag' in name %}
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 8h12l1 12H5L6 8zM9 8V6a3 3 0 0 1 6 0v2"/>
 </svg>
-{% elif 'ظرفشویی' in cat.name %}
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+{% elif 'ساعت' in name or 'عینک' in name or 'اکسسوری' in name or 'زیور' in name or 'watch' in name or 'accessor' in name %}
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM9 4h6l.6 4M9 20h6l.6-4"/>
 </svg>
-{% elif 'گاز' in cat.name or 'فر' in cat.name %}
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343a7.975 7.975 0 010 11.314z"/>
+{% elif 'ورزش' in name or 'اسپرت' in name or 'sport' in name %}
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 12h4l2-5 4 10 2-5h4"/>
 </svg>
-{% elif 'جارو' in cat.name %}
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+{% elif 'کودک' in name or 'بچ' in name or 'kid' in name %}
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3l2.2 4.4 4.8.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8L5 8.1l4.8-.7L12 3z"/>
+</svg>
+{% elif 'خانه' in name or 'آشپز' in name or 'دکور' in name or 'home' in name or 'kitchen' in name %}
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/>
+</svg>
+{% elif 'فروش' in name or 'ویژه' in name or 'جدید' in name or 'new' in name or 'sale' in name %}
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 12l-8 8-8-8V4h8l8 8zM8.5 8.5h.01"/>
 </svg>
 {% else %}
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 10l1.5-5h13L20 10M5 10v9h14v-9M9 19v-5h6v5"/>
 </svg>
 {% endif %}
 {%- endmacro %}

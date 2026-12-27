@@ -10,10 +10,11 @@
   prices live on the server. Sample products have no UUID yet, so the
   draft id is `sample-<index>` for now; the real catalog will use
   product UUIDs.
-- **Theme choice** — `bandeh-theme`, `"dark"` or `"warm"`. Both are
-  dark (white hurts eyes); warm is a warmer dark. A tiny inline
-  script in `base.html` applies the saved theme before first paint
-  (no flash of the wrong dark); the toggle button switches it.
+- **Theme choice** — `bandeh-theme`, `"light"` (warm cream, default) or
+  `"dark"` (warm charcoal complement; legacy `"warm"` is treated as dark).
+  A tiny script in `base.html` applies the saved theme before first paint
+  (no flash of the wrong theme) and updates the browser theme-color; the
+  header toggle button switches it.
 - **The allowlist** — `safeSet` refuses any key not in
   `ALLOWED_KEYS` (`bandeh-cart-draft`, `bandeh-theme`). Login state
   and anything the server must trust can never be stashed in browser
@@ -28,5 +29,5 @@
 can be checked without one: the landing wires the toggle/badge/
 buttons, `shop.js` is served and is valid JavaScript (`node
 --check`), the allowlist holds, no login-related word appears in the
-script, and the warm theme contains no white. The behaviour itself
-(click → draft grows) is for a real browser.
+script, the dark/warm theme block stays dark, and the default theme is
+light. The behaviour itself (click → draft grows) is for a real browser.

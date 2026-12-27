@@ -118,22 +118,27 @@ def main() -> None:
     assert proc.returncode == 0, proc.stderr
     print("   [OK] node --check: valid JavaScript")
 
-    # 6. Warm theme: still dark, never white ----------------------------------
+    # 6. Warm/dark theme block stays dark; warm cream light is default --------
     base = BASE_PATH.read_text(encoding="utf-8")
     style = re.search(r"<style>(.*?)</style>", base, re.DOTALL)
     assert style is not None, "no <style> block in base.html"
     style_text = style.group(1).lower()
     assert '[data-theme="warm"]' in style_text
-    # Only the dark/warm block must stay white-free. The light theme
-    # legitimately uses white cards (that is the redesign), so scope
-    # the check to the part before the light-theme block.
-    dark_block = style_text.split('[data-theme="light"]')[0]
-    for bad in ("#ffffff", "#fff", "white"):
-        assert bad not in dark_block, f"warm theme contains {bad!r}"
+    # Extract the dark/warm token block itself (not the light block).
+    assert '[data-theme="dark"]' in style_text
+    dark_block = style_text.split('[data-theme="dark"]', 1)[1].split("body {", 1)[0]
+    surface_vars = ("--bg-page", "--bg-card", "--bg-card-subtle", "--bg-card-hover",
+                    "--header-bg", "--footer-bg", "--input-bg", "--badge-", "--border")
+    for line in dark_block.splitlines():
+        if line.strip().startswith(surface_vars):
+            for bad in ("#ffffff", "#fff", "white"):
+                assert bad not in line, f"dark theme surface is white: {line.strip()}"
     assert 'src="/static/js/theme-init.js"' in base, "theme bootstrap script missing"
     theme_js = THEME_JS_PATH.read_text(encoding="utf-8")
     assert "bandeh-theme" in theme_js, "theme bootstrap script missing"
-    print("   [OK] warm theme is dark-only (no white anywhere)")
+    assert 'setAttribute("data-theme", "light")' in theme_js, "light must be the default theme"
+    assert "#FAF6F0" in theme_js, "light browser chrome color missing"
+    print("   [OK] dark/warm theme stays dark; warm cream light is default")
 
     print("All localStorage checks passed.")
 

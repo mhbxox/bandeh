@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <!-- Base layout for every Bandeh page.
-     Design system: mobile-first, dark theme default, light theme supported.
-     Accent: amber gold in dark, teal in light (each theme has its own
-     accent; the theme-* classes and CSS variables carry both).
+     Design system: mobile-first, warm cream light theme (default) with a
+     complementary warm dark theme. Accent: amber-orange (readable darker
+     shades for text, brighter amber for non-text details).
      Hard rules:
      - dir="rtl" lang="fa": Persian throughout.
      - Mobile-first: centered narrow column, big touch targets (min 44px).
-     - No dropdown menus, no animation.
+     - No dropdown menus; only soft color transitions on buttons/hover.
      - Choice saved in localStorage and applied before paint (no flash). -->
-<html lang="fa" dir="rtl" class="dark" data-theme="dark">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,68 +17,102 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/static/img/icons/icon-192.png" type="image/png">
-  <meta name="theme-color" content="#121110">
+  <meta name="theme-color" content="#FAF6F0">
   <link rel="apple-touch-icon" href="/static/img/icons/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>{% block title %}{{ site.settings.site_title }}{% if site.settings.title_suffix %} | {{ site.settings.title_suffix }}{% endif %}{% endblock %}</title>
+  <!-- Self-hosted Persian font (Vazirmatn, subset) -->
+  <link rel="preload" href="/static/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Compiled Tailwind CSS (built at build time) -->
   <link rel="stylesheet" href="/static/css/tailwind.css?v={{ css_version }}">
   <!-- HTMX for reactive forms -->
   <script src="/static/js/htmx.min.js"></script>
   <style>
-    /* Bandeh Design System: CSS Variables for Dark (default) and Light themes */
-    :root, [data-theme="dark"], [data-theme="warm"] {
-      color-scheme: dark;
-      --bg-page: #121110;
-      --bg-card: #1c1a17;
-      --bg-card-subtle: #25221e;
-      --bg-card-hover: #221f1b;
-      --border-color: #2e2b26;
-      --border-focus: #d97706;
-      --text-main: #f5f5f4;
-      --text-muted: #a8a29e;
-      --accent: #d97706;
-      --accent-hover: #b45309;
-      --accent-text: #fefefe;
-      --badge-bg: #2d261e;
-      --badge-text: #f59e0b;
-      --badge-success-bg: #15291e;
-      --badge-success-text: #34d399;
-      --badge-danger-bg: #2d1818;
-      --badge-danger-text: #f87171;
-      --input-bg: #1c1a17;
-      --input-border: #38342f;
-      --input-text: #f5f5f4;
-      --input-placeholder: #78716c;
-      --header-bg: #121110f2;
+    @font-face {
+      font-family: "Vazirmatn";
+      src: url("/static/fonts/Vazirmatn-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Vazirmatn";
+      src: url("/static/fonts/Vazirmatn-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
     }
 
-    [data-theme="light"] {
+    /* Bandeh Design System: warm cream light (default) + warm dark complement */
+    :root, [data-theme="light"] {
       color-scheme: light;
-      --bg-page: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-card-subtle: #f8fafc;
-      --bg-card-hover: #f1f5f9;
-      --border-color: #e2e8f0;
-      --border-focus: #0d9488;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --accent: #0d9488;
-      --accent-hover: #0f766e;
-      --accent-text: #ffffff;
-      --badge-bg: #ccfbf1;
-      --badge-text: #0f766e;
-      --badge-success-bg: #dcfce7;
-      --badge-success-text: #15803d;
-      --badge-danger-bg: #fee2e2;
-      --badge-danger-text: #b91c1c;
-      --input-bg: #ffffff;
-      --input-border: #cbd5e1;
-      --input-text: #0f172a;
-      --input-placeholder: #94a3b8;
-      --header-bg: #fffffff2;
+      --bg-page: #FAF6F0;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #F3ECE1;
+      --bg-card-hover: #FDFBF7;
+      --border-color: #E6DDD0;
+      --border-focus: #B45309;
+      --text-main: #2C221A;
+      --text-muted: #6B5E52;
+      --accent: #D97706;
+      --accent-text: #A34E00;
+      --accent-hover: #8A3E00;
+      --accent-soft: #FEF3C7;
+      --btn-accent-bg: #A34E00;
+      --btn-accent-hover: #8A3E00;
+      --btn-accent-text: #FFFFFF;
+      --badge-bg: #FEF3C7;
+      --badge-text: #92400E;
+      --badge-success-bg: #ECFDF5;
+      --badge-success-text: #166534;
+      --badge-danger-bg: #FEF2F2;
+      --badge-danger-text: #B91C1C;
+      --input-bg: #FFFFFF;
+      --input-border: #D6C9B8;
+      --input-text: #2C221A;
+      --input-placeholder: #7A6D60;
+      --header-bg: #FAF6F0F2;
+      --footer-bg: #F3ECE1;
+      --card-shadow: 0 2px 10px rgba(44, 34, 26, 0.05);
+      --tab-active-bg: #2C221A;
+      --tab-active-text: #FFFFFF;
+    }
+
+    [data-theme="dark"], [data-theme="warm"] {
+      color-scheme: dark;
+      --bg-page: #161310;
+      --bg-card: #211D18;
+      --bg-card-subtle: #2B2620;
+      --bg-card-hover: #28231D;
+      --border-color: #363029;
+      --border-focus: #F59E0B;
+      --text-main: #F5F0E8;
+      --text-muted: #ACA296;
+      --accent: #F59E0B;
+      --accent-text: #FBBF24;
+      --accent-hover: #D97706;
+      --accent-soft: #3B260A;
+      --btn-accent-bg: #A34E00;
+      --btn-accent-hover: #8A3E00;
+      --btn-accent-text: #FFFFFF;
+      --badge-bg: #3B260A;
+      --badge-text: #FCD34D;
+      --badge-success-bg: #0E2F1E;
+      --badge-success-text: #6EE7B7;
+      --badge-danger-bg: #3A1A1A;
+      --badge-danger-text: #FCA5A5;
+      --input-bg: #211D18;
+      --input-border: #423B33;
+      --input-text: #F5F0E8;
+      --input-placeholder: #A0958A;
+      --header-bg: #161310F2;
+      --footer-bg: #211D18;
+      --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --tab-active-bg: #F5F0E8;
+      --tab-active-text: #161310;
     }
 
     body {
@@ -98,25 +132,28 @@
     .theme-bg-page { background-color: var(--bg-page); }
     .theme-bg-card { background-color: var(--bg-card); }
     .theme-bg-card-subtle { background-color: var(--bg-card-subtle); }
+    .theme-bg-accent-soft { background-color: var(--accent-soft); }
+    .theme-footer { background-color: var(--footer-bg); }
     .theme-border { border-color: var(--border-color); }
     .theme-text-main { color: var(--text-main); }
     .theme-text-muted { color: var(--text-muted); }
-    .theme-accent { color: var(--accent); }
+    .theme-accent { color: var(--accent-text); }
+    .theme-card-shadow { box-shadow: var(--card-shadow); }
 
     .theme-btn-accent {
-      background-color: var(--accent);
-      color: var(--accent-text);
-      transition: none;
+      background-color: var(--btn-accent-bg);
+      color: var(--btn-accent-text);
+      transition: background-color 150ms ease, color 150ms ease;
     }
     .theme-btn-accent:hover:not(:disabled) {
-      background-color: var(--accent-hover);
+      background-color: var(--btn-accent-hover);
     }
 
     .theme-btn-secondary {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
       color: var(--text-main);
-      transition: none;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
     }
     .theme-btn-secondary:hover:not(:disabled) {
       background-color: var(--bg-card-subtle);
@@ -144,6 +181,20 @@
       outline: none;
       border-color: var(--border-focus);
     }
+    .theme-input:focus-visible,
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+    .theme-input:focus-visible {
+      outline-offset: 1px;
+    }
     .theme-input::placeholder {
       color: var(--input-placeholder);
     }
@@ -152,46 +203,42 @@
       background-color: var(--header-bg);
     }
 
+    /* Theme toggle icons: sun in dark mode, moon in light mode. */
+    .theme-icon-sun { display: none; }
+    .dark .theme-icon-sun { display: block; }
+    .dark .theme-icon-moon { display: none; }
+
     /* hover:theme-* utilities: Tailwind does not generate these (the
        theme-* classes are plain CSS), so the hover rules live here.
        Without them, nav-link hovers were no-ops in both themes. */
     .hover\:theme-text-main:hover { color: var(--text-main); }
     .hover\:theme-bg-card-subtle:hover { background-color: var(--bg-card-subtle); }
 
-    /* Light theme: cards must stand out from the page. White cards
-       with a soft shadow on a cool grey page, instead of near-white
-       cards on a near-white page with a hairline beige border. */
-    [data-theme="light"] .theme-bg-card {
-      box-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 2px 8px rgb(15 23 42 / 0.05);
-    }
+    /* Soft warm shadow for cards in the light theme only; the dark
+       theme keeps its subtle --card-shadow token. */
     [data-theme="light"] .shadow-2xl {
-      box-shadow: 0 20px 35px -12px rgb(15 23 42 / 0.16), 0 8px 16px -8px rgb(15 23 42 / 0.08);
+      box-shadow: 0 10px 24px -12px rgb(44 34 26 / 0.16), 0 4px 10px -6px rgb(44 34 26 / 0.08);
     }
     [data-theme="light"] input[type="checkbox"],
-    [data-theme="light"] input[type="radio"] {
+    [data-theme="light"] input[type="radio"],
+    [data-theme="dark"] input[type="checkbox"],
+    [data-theme="dark"] input[type="radio"] {
       accent-color: var(--accent);
     }
-    /* Hardcoded dark-only Tailwind colors used in a few templates,
-       given light-safe values. Each selector matches a real class
-       used in the templates; the dark theme is untouched. */
-    [data-theme="light"] .hover\:border-neutral-700:hover { border-color: #cbd5e1; }
-    [data-theme="light"] .border-neutral-700 { border-color: #cbd5e1; }
-    [data-theme="light"] .hover\:border-amber-500:hover { border-color: rgb(13 148 136 / 0.6); }
-    [data-theme="light"] .hover\:border-amber-500\/50:hover { border-color: rgb(13 148 136 / 0.5); }
+    /* Light-safe values for the few hardcoded Tailwind classes that
+       still exist in older templates. The new design uses theme-* only. */
+    [data-theme="light"] .hover\:border-neutral-700:hover { border-color: var(--border-focus); }
+    [data-theme="light"] .border-neutral-700 { border-color: var(--border-color); }
     [data-theme="light"] .hover\:text-white:hover { color: var(--text-main); }
-    [data-theme="light"] .bg-amber-500\/20 { background-color: rgb(13 148 136 / 0.13); }
-    [data-theme="light"] .bg-amber-600\/15 { background-color: rgb(13 148 136 / 0.09); }
-    [data-theme="light"] .shadow-amber-950\/40 { --tw-shadow-color: rgb(13 148 136 / 0.28); }
-    [data-theme="light"] .bg-neutral-800\/30 { background-color: rgb(241 245 249 / 0.9); }
-    [data-theme="light"] .text-red-400 { color: #dc2626; }
-    [data-theme="light"] .hover\:text-red-400:hover { color: #b91c1c; }
-    [data-theme="light"] .hover\:text-red-300:hover { color: #b91c1c; }
-    /* Error box on the login forms (dark red in dark mode). */
-    [data-theme="light"] .bg-red-950 { background-color: #fee2e2; }
-    [data-theme="light"] .border-red-800 { border-color: #fecaca; }
-    [data-theme="light"] .text-red-300 { color: #b91c1c; }
+    [data-theme="light"] .bg-neutral-800\/30 { background-color: rgb(243 236 225 / 0.9); }
+    [data-theme="light"] .bg-red-950 { background-color: #FEF2F2; }
+    [data-theme="light"] .border-red-800 { border-color: #FECACA; }
+    [data-theme="light"] .text-red-300 { color: #B91C1C; }
+    [data-theme="light"] .text-red-400 { color: #B91C1C; }
+    [data-theme="light"] .hover\:text-red-400:hover { color: #991B1B; }
+    [data-theme="light"] .hover\:text-red-300:hover { color: #991B1B; }
 
-    /* Compatibility aliases */
+    /* Compatibility aliases for legacy "warm" preference (treated as dark) */
     [data-theme="warm"] body { background-color: var(--bg-page); }
     [data-theme="warm"] .bg-neutral-900 { background-color: var(--bg-page); }
     [data-theme="warm"] .bg-neutral-800 { background-color: var(--bg-card); }
@@ -200,6 +247,7 @@
     [data-theme="warm"] .border-neutral-800 { border-color: var(--border-color); }
   </style>
   <script src="/static/js/theme-init.js"></script>
+  {% block head %}{% endblock %}
 </head>
 <body class="min-h-screen theme-bg-page theme-text-main flex flex-col font-sans antialiased pb-20 sm:pb-24 lg:pb-0">
   {% set current_path = request.url.path if request is defined and request.url is defined else '' %}
@@ -211,18 +259,16 @@
   <!-- Top Bar: Mobile minimal bar & Desktop wide header with navigation -->
   <header class="theme-header border-b theme-border sticky top-0 z-40 backdrop-blur-md">
     <div class="max-w-md lg:max-w-[1200px] mx-auto px-4 lg:px-8 py-2.5 lg:py-3.5 flex items-center justify-between">
-      <!-- Right: Minimal Brand (Start in RTL) — logo from the CMS, else the ■ mark -->
+      <!-- Right: Minimal Brand (Start in RTL) — CMS logo when set, else clean wordmark -->
       <a href="/"
          hx-get="/"
          hx-target="main"
          hx-push-url="true"
-         class="text-base lg:text-lg font-bold tracking-tight theme-text-main flex items-center gap-1.5 shrink-0">
+         class="text-base lg:text-lg font-bold tracking-tight theme-text-main flex items-center gap-2 shrink-0">
         {% if site.settings.logo %}
         <img src="/site/logo" alt="{{ site.settings.site_title }}" width="28" height="28" style="width:28px;height:28px" class="h-7 w-7 object-contain rounded-full">
-        {% else %}
-        <span class="theme-accent font-extrabold text-xl leading-none">■</span>
         {% endif %}
-        <span class="font-extrabold">{{ site.settings.site_title }}</span>
+        <span class="font-bold">{{ site.settings.site_title }}</span>
       </a>
 
       <!-- Desktop Header Nav: Shop, Categories, Cart, Account -->
@@ -271,12 +317,17 @@
 
       <!-- Left: Search & Theme Toggle (End in RTL) -->
       <div class="flex items-center gap-2">
-        <!-- Theme toggle: dark (default) <-> light. Choice lives in localStorage. -->
+        <!-- Theme toggle: light (default) <-> dark. Choice lives in localStorage. -->
         <button id="theme-toggle"
                 type="button"
                 aria-label="تغییر تم"
-                class="min-h-[36px] px-2.5 py-1 text-xs font-semibold theme-btn-secondary rounded-xl transition-colors">
-          روشن
+                class="min-h-[44px] min-w-[44px] flex items-center justify-center theme-btn-secondary rounded-xl transition-colors">
+          <svg class="theme-icon-moon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+          <svg class="theme-icon-sun w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
         </button>
 
         <!-- Search icon & live search dropdown panel -->
@@ -284,6 +335,7 @@
           <button id="search-toggle-btn"
                   type="button"
                   aria-label="جستجو"
+                  aria-expanded="false"
                   class="min-h-[44px] min-w-[44px] flex items-center justify-center theme-text-muted hover:theme-text-main transition-colors rounded-xl hover:theme-bg-card-subtle">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -377,14 +429,14 @@
 
   {% block footer %}
   <!-- Shared Footer -->
-  <footer class="theme-bg-card border-t theme-border mt-auto py-8 text-center theme-text-muted text-sm">
+  <footer class="theme-footer border-t theme-border mt-auto py-8 text-center theme-text-muted text-sm">
     <div class="max-w-md lg:max-w-[1200px] mx-auto px-4 lg:px-8">
       <!-- Trust Navigation Links — only the pages the CMS has active -->
       {% if site.legal_pages %}
       <nav aria-label="پیوندهای اعتماد و قوانین" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 mb-4 text-xs font-medium">
         {% for page in site.legal_pages %}
         {% if not loop.first %}<span class="opacity-30">•</span>{% endif %}
-        <a href="/{{ page.slug }}" hx-get="/{{ page.slug }}" hx-target="main" hx-push-url="true" class="theme-text-muted hover:theme-text-main hover:underline min-h-[32px] flex items-center">{{ page.title }}</a>
+        <a href="/{{ page.slug }}" hx-get="/{{ page.slug }}" hx-target="main" hx-push-url="true" class="theme-text-muted hover:theme-text-main hover:underline min-h-[44px] flex items-center">{{ page.title }}</a>
         {% endfor %}
       </nav>
       {% endif %}
@@ -413,7 +465,7 @@
   {% block bottom_nav %}
   <!-- Fixed Bottom Navigation Bar (Mobile only: lg:hidden) -->
   <nav aria-label="ناوبری اصلی فروشگاه"
-       class="lg:hidden fixed bottom-0 left-0 right-0 z-40 theme-bg-card border-t theme-border backdrop-blur-lg">
+       class="lg:hidden fixed bottom-0 left-0 right-0 z-40 theme-header border-t theme-border backdrop-blur-lg">
     <div class="max-w-md mx-auto px-6 h-16 flex items-center justify-between">
       <!-- 1. Shop -->
       <a href="/"

@@ -5,8 +5,8 @@
  *    real cart (cart topic) and checkout re-checks everything there.
  *    The draft only remembers which items and how many, so the cart
  *    page can pre-fill. It stores NO prices: prices live on the server.
- * 2. Theme choice ("bandeh-theme"): "dark" (default) or "light" (or "warm").
- *    Dark has a warm near-black background; light has a warm off-white background.
+ * 2. Theme choice ("bandeh-theme"): "light" (default) or "dark" (or "warm").
+ *    Light has a warm cream background; dark is the warm charcoal complement.
  *
  * Nothing else goes in browser storage. Login state and anything the
  * server must trust live on the server. The allowlist below enforces
@@ -127,11 +127,11 @@
   function getTheme() {
     try {
       var stored = window.localStorage.getItem(THEME_KEY);
-      if (stored === "light") return "light";
+      if (stored === "dark") return "dark";
       if (stored === "warm") return "warm";
-      return "dark";
+      return "light";
     } catch (e) {
-      return "dark";
+      return "light";
     }
   }
 
@@ -146,11 +146,10 @@
     /* Browser chrome (address bar) follows the theme too. */
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", isLight ? "#ffffff" : "#121110");
+      meta.setAttribute("content", isLight ? "#FAF6F0" : "#161310");
     }
     var button = document.getElementById("theme-toggle");
     if (button) {
-      button.textContent = isLight ? "تیره" : "روشن";
       button.setAttribute(
         "aria-label",
         isLight ? "تغییر به حالت تیره" : "تغییر به حالت روشن"
@@ -263,19 +262,23 @@
     var panel = document.getElementById("search-panel");
     var input = document.getElementById("live-search-input");
     if (!toggleBtn || !panel) return;
+    /* The header panel survives HTMX swaps of <main>; wire it once. */
+    if (panel.getAttribute("data-wired") === "1") return;
+    panel.setAttribute("data-wired", "1");
+
+    function setPanelOpen(open) {
+      panel.classList.toggle("hidden", !open);
+      toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
 
     toggleBtn.onclick = function (e) {
       e.stopPropagation();
       var isHidden = panel.classList.contains("hidden");
-      if (isHidden) {
-        panel.classList.remove("hidden");
-        if (input) {
-          setTimeout(function () {
-            input.focus();
-          }, 50);
-        }
-      } else {
-        panel.classList.add("hidden");
+      setPanelOpen(isHidden);
+      if (isHidden && input) {
+        setTimeout(function () {
+          input.focus();
+        }, 50);
       }
     };
 
@@ -380,19 +383,19 @@
       e.stopPropagation();
       var item = e.target.closest(".search-result-item");
       if (item) {
-        panel.classList.add("hidden");
+        setPanelOpen(false);
       }
     };
 
     document.addEventListener("click", function (e) {
       if (!panel.contains(e.target) && e.target !== toggleBtn) {
-        panel.classList.add("hidden");
+        setPanelOpen(false);
       }
     });
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
-        panel.classList.add("hidden");
+        setPanelOpen(false);
       }
     });
   }
@@ -482,7 +485,10 @@
   /* Copy buttons (MCP link on the landing boxes and the guide page):
      clipboard API first, a hidden textarea as fallback for older
      browsers; the button briefly says it worked. */
+  var copyButtonsWired = false;
   function wireCopyButtons() {
+    if (copyButtonsWired) return;
+    copyButtonsWired = true;
     document.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-copy-text]");
       if (!btn) return;
@@ -534,6 +540,7 @@
     extras.forEach(function (el) {
       el.classList.toggle("hidden", !willShow);
     });
+    btn.setAttribute("aria-expanded", willShow ? "true" : "false");
     var label = btn.querySelector("span");
     if (label) {
       var more = btn.getAttribute("data-label-more") || "";
@@ -550,9 +557,12 @@
     updateActiveNav();
     var toggle = document.getElementById("theme-toggle");
     if (toggle) {
-      toggle.addEventListener("click", function () {
+      /* onclick (not addEventListener): wirePage re-runs after every HTMX
+         swap, and the header toggle is never replaced — listeners would
+         stack and one click would toggle twice. */
+      toggle.onclick = function () {
         toggleTheme();
-      });
+      };
     }
 
     // Quantity stepper wiring
@@ -626,12 +636,35 @@
     }
   });
 
+  // Broken product images (missing file behind an image_path): swap in the
+  // same neutral placeholder the template renders when image_path is empty.
+  document.addEventListener(
+    "error",
+    function (event) {
+      var img = event.target;
+      if (!img || img.tagName !== "IMG" || !img.closest) return;
+      var box = img.closest(".best-card-img");
+      if (!box || box.querySelector(".best-card-media-empty")) return;
+      var placeholder = document.createElement("div");
+      placeholder.className = "best-card-media-empty";
+      placeholder.setAttribute("aria-hidden", "true");
+      placeholder.innerHTML =
+        '<svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" ' +
+        'd="M6 8h12l1 12H5L6 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+      img.replaceWith(placeholder);
+    },
+    true
+  );
+
   // Horizontal scroll arrows (best sellers): delegated, HTMX-safe.
   document.addEventListener("click", function (event) {
     var btn = event.target.closest("[data-scroll-left]");
     if (!btn) return;
     var row = document.getElementById(btn.getAttribute("data-scroll-left"));
-    if (row) row.scrollBy({ left: -320, behavior: "smooth" });
+    if (!row) return;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollBy({ left: -320, behavior: reduceMotion ? "auto" : "smooth" });
   });
 
   window.addEventListener("popstate", function () {

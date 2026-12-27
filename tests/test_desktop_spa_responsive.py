@@ -182,22 +182,18 @@ class DesktopAndSpaTests(unittest.TestCase):
         self.assertIn("سبد خرید", bottom_nav_part)
 
     def test_categories_trust_badge_style_and_no_photos(self) -> None:
-        """Category section uses trust-badge style cards, icon circles, and more button."""
+        """Category section uses a tidy grid of icon cards with no photos."""
         resp = self.client.get("/")
         self.assertEqual(resp.status_code, 200)
         html = resp.text
 
         self.assertIn('id="categories"', html)
-        # Trust-badge card styling on categories
-        self.assertIn("theme-bg-card theme-border border rounded-2xl", html)
-        self.assertIn(
-            "rounded-full theme-bg-card-subtle flex items-center justify-center mb-2 theme-accent",
-            html,
-        )
-
-        # More button exists
-        self.assertIn('id="toggle-more-categories"', html)
-        self.assertIn("مشاهده بیشتر دسته‌ها", html)
+        categories_html = html.split('id="categories"')[1].split('id="products"')[0]
+        # Neat 3-col mobile grid of rounded icon cards
+        for token in ("grid-cols-3", "category-card", "theme-bg-card", "rounded-xl",
+                      "theme-bg-accent-soft"):
+            self.assertIn(token, categories_html)
+        self.assertNotIn("<img", categories_html)
 
     def test_best_sellers_multi_column_grid_desktop(self) -> None:
         """Best sellers section is a horizontal scroll row."""

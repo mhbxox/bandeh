@@ -1,20 +1,30 @@
-# Frontend design system (stage 1)
+# Frontend design system
 
-Mobile-first shop frontend in the Craftbyte dark style, warmed up for home
-appliances. Two themes, dark (default) and light, with a toggle in the header.
+Mobile-first shop frontend in the warm, familiar shopfront style: warm cream
+light (default) with a warm charcoal dark complement and an amber-orange accent.
 
 ## Themes
 
-CSS variables in `templates/base.html`. Dark is the default (white hurts eyes):
+CSS variables in `templates/base.html`. Light is the default:
 
-- Dark: warm near-black background `#121110`, cards `#1c1a17`, amber gold
-  accent `#d97706`, text `#f5f5f4`.
-- Light: warm off-white `#faf8f5`, white cards `#fefefe`, dark text `#1c1917`,
-  same amber accent.
+- Light (default): page `#FAF6F0`, cards `#FFFFFF`, subtle `#F3ECE1`, border
+  `#E6DDD0`, text `#2C221A`, muted `#6B5E52`; accent text/price `#A34E00`,
+  CTA background `#A34E00` (hover `#8A3E00`), non-text accent `#D97706`.
+- Dark (complement): page `#161310`, cards `#211D18`, subtle `#2B2620`, border
+  `#363029`, text `#F5F0E8`, muted `#ACA296`; accent `#F59E0B`, text accent
+  `#FBBF24`.
+- Font: Vazirmatn (Persian subset, weights 400/700) self-hosted in
+  `static/fonts/` with `font-display: swap`.
 
 The toggle stores the choice in localStorage under `bandeh-theme`. A small
-script in the page head reads it before paint, so there is no white flash.
-No dropdown menus, no animation anywhere.
+script in the page head reads it before paint, so there is no flash. No
+dropdown menus; motion is limited to soft color transitions (<=150ms) on
+buttons/hover, disabled under `prefers-reduced-motion`.
+
+The homepage order is hero (bright photo, CTA to categories), categories
+(3-column neutral icon grid), best sellers (horizontal cards), trust badges,
+then the compact Instagram box (and the MCP box, shown only when
+`site_settings.mcp_enabled` is on in Directus) above the footer.
 
 ## Shared pieces
 

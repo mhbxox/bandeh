@@ -506,17 +506,17 @@ async def main_async() -> None:
     print("12. pre-search filters: header chips + live search respects them")
 
     # --- 13. MCP + Instagram promo boxes + /mcp-guide ---
-    # Landing: MCP box first (above the hero), Instagram second; both
-    # from site_settings (the mock has no MCP fields, so the fallback
-    # test values show). Copy button carries the MCP link; ChatGPT and
-    # Gemini open in a new tab (the owner's pick); the guide link goes
-    # to /mcp-guide. ChatGPT opens straight at chatgpt.com/plugins.
+    # Landing: hero comes first; the MCP + Instagram boxes moved to the
+    # bottom of the page (above the footer). Both stay from site_settings
+    # (the mock has no MCP fields, so the fallback test values show).
+    # Copy button carries the MCP link; ChatGPT and Gemini open in a new
+    # tab (the owner's pick); the guide link goes to /mcp-guide.
     r = client.get("/")
     assert r.status_code == 200, r.status_code
+    hero_pos = r.text.index("hero-split")
     mcp_pos = r.text.index("هوش مصنوعی‌ات را به فروشگاهمون وصل کن")
     insta_pos = r.text.index("ما را در اینستاگرام دنبال کنید")
-    hero_pos = r.text.index("hero-split")
-    assert mcp_pos < insta_pos < hero_pos, "MCP box first, Instagram second, both above the hero"
+    assert hero_pos < mcp_pos < insta_pos, "hero first; MCP and Instagram at the bottom after it"
     assert 'data-copy-text="https://genabay.ir/mcp"' in r.text
     assert 'href="https://chatgpt.com/plugins"' in r.text and 'target="_blank"' in r.text
     assert 'href="https://gemini.google.com/customize/connectors"' in r.text
@@ -543,7 +543,7 @@ async def main_async() -> None:
     dead = _make_dead_client()
     r = dead.get("/mcp-guide")
     assert r.status_code == 404, r.status_code
-    print("13. MCP + Instagram boxes above hero; /mcp-guide with checklist, TOC, back-to-top")
+    print("13. hero first; MCP + Instagram boxes at bottom; /mcp-guide with checklist, TOC, back-to-top")
 
     print("ALL SITE-CONTENT CHECKS PASSED")
 

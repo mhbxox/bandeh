@@ -125,45 +125,81 @@ class CraftbyteLayoutTests(unittest.TestCase):
         self.assertIn('href="/cart"', header_html)
 
     def test_hero_card_structure(self) -> None:
-        """Hero split contains product photo, exact Persian text, and NO dots."""
+        """Hero split: bright shop photo, CMS headline, CTA to categories, no dots."""
         resp = self.client.get("/")
         self.assertEqual(resp.status_code, 200)
         html = resp.text
+        hero = html.split('id="hero"')[1].split('id="categories"')[0]
 
-        # Photo in split panel
-        self.assertIn("/static/img/product-tv.jpg", html)
+        # New bright hero photo (the old appliance test photo is gone)
+        self.assertIn("/static/img/hero-shop.webp", hero)
+        self.assertNotIn("product-tv.jpg", hero)
         self.assertIn("hero-split", html)
 
-        # Exact Persian strings
-        self.assertIn("پیشنهاد ویژه این هفته", html)
-        self.assertIn("خانه‌ی مدرن، زندگی بهتر", html)
-        self.assertIn("وسایل ضروری مدرن برای هر لحظه از روز", html)
-        self.assertIn("مشاهده محصولات", html)
+        # Exact Persian strings from the fallback CMS content
+        self.assertIn("خرید مطمئن، با ضمانت اصالت کالا", hero)
+        self.assertIn("مشاهده دسته‌بندی‌ها", hero)
+        self.assertIn('href="/categories"', hero)
         self.assertIn("rounded-full", html)
 
         # Carousel dots removed completely
         self.assertNotIn("rounded-full bg-neutral-600", html)
 
     def test_category_tiles_in_a_row(self) -> None:
-        """Category tiles render in a row with photo filling tile, exact Persian heading."""
+        """Category tiles render in a neat 3-col grid with neutral icon cards (no photos)."""
         resp = self.client.get("/")
         self.assertEqual(resp.status_code, 200)
         html = resp.text
+        categories_html = html.split('id="categories"')[1].split('id="products"')[0]
 
         # Exact Persian headings
-        self.assertIn("دسته‌بندی‌ها", html)
-        self.assertIn("مشاهده همه", html)
+        self.assertIn("دسته‌بندی محصولات", categories_html)
+        self.assertIn("مشاهده همه", categories_html)
 
-        # Category tiles row
-        self.assertIn("categories-list", html)
-
-        # Category photos with object-cover (fallback data: fridge + washer)
-        self.assertIn("/static/img/product-fridge.jpg", html)
-        self.assertIn("/static/img/product-washer.jpg", html)
-        self.assertIn("best-card-img", html)
+        # Category tiles row: 3-col mobile grid, neutral icon cards, no photos
+        self.assertIn("categories-list", categories_html)
+        self.assertIn("grid-cols-3", categories_html)
+        self.assertIn("category-card", categories_html)
+        self.assertIn("theme-bg-accent-soft", categories_html)
+        self.assertNotIn("<img", categories_html)
 
         # Item count in Persian digits with the word کالا
-        self.assertIn("کالا", html)
+        self.assertIn("کالا", categories_html)
+
+    def test_redesign_assets_and_defaults(self) -> None:
+        """Cream light default, Vazirmatn self-hosted under budget, hero WebP preloaded."""
+        html = self.client.get("/").text
+        self.assertIn('<html lang="fa" dir="rtl" data-theme="light">', html)
+        self.assertIn('<meta name="theme-color" content="#FAF6F0">', html)
+        self.assertIn("var(--bg-page)", html)
+        self.assertIn("Vazirmatn", html)
+        self.assertIn(
+            '<link rel="preload" as="image" href="/static/img/hero-shop.webp"',
+            html,
+        )
+        # Hero photo is WebP and within the 60 KB budget.
+        hero = self.client.get("/static/img/hero-shop.webp")
+        self.assertEqual(hero.status_code, 200)
+        self.assertEqual(hero.headers.get("content-type"), "image/webp")
+        self.assertLessEqual(len(hero.content), 60 * 1024)
+        # Fonts are served and the two weights stay within 75 KB total.
+        fonts = APP_DIR / "static" / "fonts"
+        total = 0
+        for name in ("Vazirmatn-Regular.woff2", "Vazirmatn-Bold.woff2"):
+            resp = self.client.get(f"/static/fonts/{name}")
+            self.assertEqual(resp.status_code, 200)
+            total += len(resp.content)
+        self.assertLessEqual(total, 75 * 1024)
+        self.assertTrue((fonts / "Vazirmatn-Regular.woff2").exists())
+
+    def test_missing_product_image_gets_neutral_placeholder(self) -> None:
+        """Fallback products have no image_path: no appliance test photo, neutral placeholder."""
+        html = self.client.get("/").text
+        products = html.split('id="products"')[1].split('id="trust"')[0]
+        self.assertIn("best-card-media-empty", products)
+        self.assertNotIn("product-fridge.jpg", products)
+        self.assertNotIn("product-tv.jpg", products)
+        self.assertNotIn("product-washer.jpg", products)
 
     def test_best_seller_rows(self) -> None:
         """Best seller rows: thumbnail on right, exact heading, Persian colour variants."""
@@ -350,7 +386,7 @@ class CraftbyteLayoutTests(unittest.TestCase):
                 self.assertIn(
                     'href="/products/323e4567-e89b-12d3-a456-426614174002"', html
                 )
-                # All three category tile photos (Persian names resolve)
+                # All three best-seller card photos (products carry image_path)
                 self.assertIn("/static/img/product-fridge.jpg", html)
                 self.assertIn("/static/img/product-tv.jpg", html)
                 self.assertIn("/static/img/product-washer.jpg", html)

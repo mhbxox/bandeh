@@ -103,7 +103,8 @@
 
 ## باکس‌های هوش مصنوعی و اینستاگرام + راهنمای MCP
 
-بالای صفحه اصلی، قبل از کارت hero، دو باکس هست: اول باکس هوش مصنوعی،
+پایین صفحه اصلی، بعد از بخش اعتماد و بالای فوتر، دو باکس هست: اول باکس هوش مصنوعی
+(که فعلاً با `mcp_enabled=false` در Directus خاموش است و در قالب می‌ماند)،
 بعد باکس اینستاگرام. متن و لینک هر دو از `site_settings` می‌آیند
 (`mcp_title` ،`mcp_text` ،`mcp_url` ،`mcp_chatgpt_url` ،`mcp_gemini_url`
 ،`instagram_title` ،`instagram_text` ،`instagram_url`)؛ لینک MCP فعلاً

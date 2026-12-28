@@ -399,6 +399,33 @@ class CraftbyteLayoutTests(unittest.TestCase):
             app.dependency_overrides.pop(get_http_client, None)
             reset_cache_for_tests()
 
+    def test_purchase_pages_use_new_design(self) -> None:
+        """Product/cart/checkout/payment pages share the warm design: no emoji,
+        no appliance test-photo fallbacks, clean SVG trust icons."""
+        templates_dir = APP_DIR / "templates"
+        product = (templates_dir / "product.html").read_text(encoding="utf-8")
+        checkout = (templates_dir / "checkout.html").read_text(encoding="utf-8")
+        result = (templates_dir / "payment_result.html").read_text(encoding="utf-8")
+        cart_js = (APP_DIR / "static" / "js" / "cart.js").read_text(encoding="utf-8")
+
+        for name, text in (
+            ("product", product),
+            ("checkout", checkout),
+            ("payment_result", result),
+        ):
+            for emoji in ("🚚", "📍", "💳", "🔒"):
+                self.assertNotIn(emoji, text, f"{name} still has an emoji: {emoji}")
+        self.assertNotIn("product-fridge.jpg", product)
+        self.assertNotIn("product-tv.jpg", product)
+        self.assertNotIn("product-washer.jpg", product)
+        self.assertIn("عکس", product)
+        self.assertIn("به‌زودی افزوده می‌شود", product)
+        self.assertIn("theme-card-shadow", product)
+        self.assertIn("theme-card-shadow", checkout)
+        self.assertIn("theme-card-shadow", result)
+        # Cart never falls back to an unrelated appliance photo.
+        self.assertNotIn('return "/static/img/product-fridge.jpg"', cart_js)
+
     def test_stepper_in_shop_js(self) -> None:
         """shop.js builds a quantity stepper (- qty +) for add-to-cart
         buttons on listing pages, restoring the + button at qty 0."""

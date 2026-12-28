@@ -3,8 +3,7 @@
 
 {% block content %}
 <!-- Checkout Page (Bandeh Shop - Responsive 2-column on desktop)
-     Mobile-first, dark theme default, light theme supported,
-     amber gold as the one accent color for prices and main buttons. -->
+     Mobile-first, warm cream light theme (default) with amber-orange accent. -->
 
 <!-- Back to cart navigation -->
 <div class="mb-4">
@@ -19,7 +18,7 @@
 </div>
 
 <div class="mb-5">
-  <h1 class="text-2xl lg:text-3xl font-extrabold theme-text-main mb-2">اطلاعات ارسال و پرداخت</h1>
+  <h1 class="text-2xl lg:text-3xl font-bold theme-text-main mb-2">اطلاعات ارسال و پرداخت</h1>
   <p class="text-xs lg:text-sm theme-text-muted leading-relaxed">
     مشخصات تحویل‌گیرنده را با دقت وارد کنید تا سفارش مستقیماً به نشانی شما ارسال شود.
   </p>
@@ -29,9 +28,11 @@
 <form id="checkout-form" class="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:items-start">
   <!-- Right Column on Desktop: Address & Information Fields (2/3 width) -->
   <div class="lg:col-span-2 space-y-4">
-    <div class="theme-bg-card theme-border border rounded-2xl p-4 sm:p-6 space-y-4">
+    <div class="theme-bg-card theme-border border rounded-2xl p-4 sm:p-6 space-y-4 theme-card-shadow">
       <h2 class="text-sm font-bold theme-text-main pb-2 border-b theme-border flex items-center gap-2">
-        <span class="theme-accent">📍</span>
+        <span class="w-8 h-8 rounded-full theme-bg-accent-soft flex items-center justify-center theme-accent shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+        </span>
         <span>مشخصات تحویل‌گیرنده و نشانی پستی</span>
       </h2>
 
@@ -161,24 +162,24 @@
     </div>
 
     <!-- Gateway selection notice -->
-    <div class="theme-bg-card theme-border border rounded-2xl p-4 flex items-center justify-between">
+    <div class="theme-bg-card theme-border border rounded-2xl p-4 flex items-center justify-between theme-card-shadow">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl theme-bg-card-subtle flex items-center justify-center theme-accent font-bold text-sm">
-          💳
+        <div class="w-9 h-9 rounded-xl theme-bg-accent-soft flex items-center justify-center theme-accent shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zM3 10h18"/></svg>
         </div>
         <div>
           <div class="text-xs font-bold theme-text-main">درگاه پرداخت الکترونیک زیبال</div>
-          <div class="text-[10px] theme-text-muted">پرداخت امن با کلیه کارت‌های عضو شتاب</div>
+          <div class="text-[11px] theme-text-muted">پرداخت امن با کلیه کارت‌های عضو شتاب</div>
         </div>
       </div>
-      <span class="theme-badge-success text-[10px] font-semibold px-2 py-0.5 rounded-full">فعال</span>
+      <span class="theme-badge-success text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0">فعال</span>
     </div>
   </div>
 
   <!-- Left Column on Desktop: Order summary & Submit CTA (1/3 width, sticky) -->
   <div class="lg:col-span-1 lg:sticky lg:top-24 space-y-4">
     <!-- Order summary brief -->
-    <div class="theme-bg-card theme-border border rounded-2xl p-4 sm:p-5">
+    <div class="theme-bg-card theme-border border rounded-2xl p-4 sm:p-5 theme-card-shadow">
       <h2 class="text-xs font-bold theme-text-main pb-2 mb-3 border-b theme-border">خلاصه سفارش</h2>
       <div class="flex items-center justify-between text-sm mb-2.5">
         <span class="font-medium theme-text-muted">تعداد اقلام سفارش:</span>
@@ -187,12 +188,14 @@
       <div class="flex items-baseline justify-between pt-3 border-t theme-border">
         <span class="text-sm font-semibold theme-text-main">مبلغ قابل پرداخت:</span>
         <div class="flex items-baseline gap-1">
-          <span id="checkout-total-price" class="theme-accent font-black text-xl sm:text-2xl">۰</span>
+          <span id="checkout-total-price" class="theme-accent font-bold text-xl sm:text-2xl">۰</span>
           <span class="text-xs theme-text-muted">تومان</span>
         </div>
       </div>
       <div class="mt-4 pt-3 border-t theme-border flex items-center gap-2 text-xs theme-text-muted">
-        <span class="theme-accent text-sm">🔒</span>
+        <span class="theme-accent shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 10V8a6 6 0 0 1 12 0v2M5 10h14v10H5zM12 15v2"/></svg>
+        </span>
         <span>اتصال امن به درگاه شاپرک با پروتکل رمزنگاری</span>
       </div>
     </div>
@@ -206,7 +209,7 @@
             id="btn-submit-order"
             class="w-full theme-btn-accent font-bold py-3.5 px-6 rounded-xl text-base flex items-center justify-center gap-2 min-h-[48px] select-none">
       <span id="btn-text">پرداخت و ثبت نهایی سفارش</span>
-      <span class="text-base leading-none">🔒</span>
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 10V8a6 6 0 0 1 12 0v2M5 10h14v10H5zM12 15v2"/></svg>
     </button>
   </div>
 </form>

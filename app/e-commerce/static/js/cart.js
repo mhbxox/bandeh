@@ -32,18 +32,20 @@
   }
 
   function getProductImage(prodName, imageUrl) {
-    if (imageUrl) return imageUrl;
-    var lower = (prodName || "").toLowerCase();
-    if (lower.indexOf("fridge") !== -1 || lower.indexOf("یخچال") !== -1) {
-      return "/static/img/product-fridge.jpg";
+    // No image_path in Directus means no photo: the card shows the same
+    // neutral placeholder as the landing/product pages (never an
+    // unrelated appliance test photo). Server-resolved demo fallbacks
+    // pointing at the old test photos are treated as missing too.
+    if (!imageUrl) return "";
+    var u = String(imageUrl);
+    if (
+      u.indexOf("/static/img/product-fridge.jpg") !== -1 ||
+      u.indexOf("/static/img/product-tv.jpg") !== -1 ||
+      u.indexOf("/static/img/product-washer.jpg") !== -1
+    ) {
+      return "";
     }
-    if (lower.indexOf("tv") !== -1 || lower.indexOf("تلویزیون") !== -1) {
-      return "/static/img/product-tv.jpg";
-    }
-    if (lower.indexOf("wash") !== -1 || lower.indexOf("لباسشویی") !== -1) {
-      return "/static/img/product-washer.jpg";
-    }
-    return "/static/img/product-fridge.jpg";
+    return u;
   }
 
   function formatPrice(num) {
@@ -118,16 +120,32 @@
         grandTotal += linePrice;
 
         var card = document.createElement("div");
-        card.className = "theme-bg-card theme-border border rounded-2xl p-3.5 sm:p-4 flex gap-3 sm:gap-4 items-center";
+        card.className = "theme-bg-card theme-border border rounded-xl p-3.5 sm:p-4 flex gap-3 sm:gap-4 items-center theme-card-shadow";
 
         // Thumbnail on the right in RTL (fills whole box, object-cover, no inner padding)
         var thumbDiv = document.createElement("div");
-        thumbDiv.className = "w-16 h-16 sm:w-20 sm:h-20 rounded-xl theme-bg-card-subtle theme-border border shrink-0 overflow-hidden";
-        var imgEl = document.createElement("img");
-        imgEl.className = "w-full h-full object-cover";
-        imgEl.src = getProductImage(prod.name || item.name, prod.image_url);
-        imgEl.alt = prod.name || item.name;
-        thumbDiv.appendChild(imgEl);
+        thumbDiv.className = "best-card-img w-16 h-16 sm:w-20 sm:h-20 rounded-xl theme-bg-card-subtle theme-border border shrink-0";
+        var imgSrc = getProductImage(prod.name || item.name, prod.image_url);
+        if (imgSrc) {
+          var imgEl = document.createElement("img");
+          imgEl.className = "w-full h-full object-cover";
+          imgEl.src = imgSrc;
+          imgEl.alt = prod.name || item.name;
+          imgEl.width = 160;
+          imgEl.height = 160;
+          imgEl.loading = "lazy";
+          imgEl.decoding = "async";
+          thumbDiv.appendChild(imgEl);
+        } else {
+          var placeholder = document.createElement("div");
+          placeholder.className = "best-card-media-empty";
+          placeholder.setAttribute("aria-hidden", "true");
+          placeholder.innerHTML =
+            '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" ' +
+            'd="M6 8h12l1 12H5L6 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+          thumbDiv.appendChild(placeholder);
+        }
         card.appendChild(thumbDiv);
 
         // Content on the left in RTL
@@ -144,7 +162,7 @@
 
         var removeBtn = document.createElement("button");
         removeBtn.type = "button";
-        removeBtn.className = "min-h-[36px] min-w-[36px] flex items-center justify-center text-xs theme-text-muted hover:text-red-500 font-medium select-none";
+        removeBtn.className = "min-h-[44px] min-w-[44px] flex items-center justify-center text-xs theme-text-muted hover:text-red-500 font-medium select-none shrink-0";
         removeBtn.setAttribute("aria-label", "حذف " + (prod.name || item.name));
         removeBtn.textContent = "حذف";
         removeBtn.addEventListener("click", function() {
@@ -159,13 +177,13 @@
         var bottomRow = document.createElement("div");
         bottomRow.className = "flex items-center justify-between pt-1";
 
-        // Stepper
+        // Stepper (compact but still a comfortable 40px touch target)
         var stepper = document.createElement("div");
-        stepper.className = "flex items-center theme-bg-card-subtle theme-border border rounded-xl p-0.5 gap-1";
+        stepper.className = "flex items-center theme-bg-card-subtle theme-border border rounded-xl p-0.5 gap-0.5 shrink-0";
 
         var minusBtn = document.createElement("button");
         minusBtn.type = "button";
-        minusBtn.className = "min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg theme-btn-secondary text-base font-bold select-none";
+        minusBtn.className = "min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg theme-btn-secondary text-base font-bold select-none";
         minusBtn.textContent = "−";
         minusBtn.setAttribute("aria-label", "کاهش تعداد");
         minusBtn.addEventListener("click", function() {
@@ -178,12 +196,12 @@
         });
 
         var qtyInput = document.createElement("span");
-        qtyInput.className = "w-8 text-center font-bold text-sm theme-text-main select-none";
+        qtyInput.className = "w-6 text-center font-bold text-sm theme-text-main select-none";
         qtyInput.textContent = toPersianDigits(item.qty);
 
         var plusBtn = document.createElement("button");
         plusBtn.type = "button";
-        plusBtn.className = "min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg theme-btn-secondary text-base font-bold select-none";
+        plusBtn.className = "min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg theme-btn-secondary text-base font-bold select-none";
         plusBtn.textContent = "+";
         plusBtn.setAttribute("aria-label", "افزایش تعداد");
         plusBtn.addEventListener("click", function() {
@@ -200,7 +218,7 @@
         var priceDiv = document.createElement("div");
         priceDiv.className = "flex items-baseline gap-1";
         var priceVal = document.createElement("span");
-        priceVal.className = "theme-accent font-extrabold text-sm sm:text-base";
+        priceVal.className = "theme-accent font-bold text-sm sm:text-base";
         priceVal.textContent = formatPrice(linePrice);
         var priceUnit = document.createElement("span");
         priceUnit.className = "text-xs theme-text-muted";

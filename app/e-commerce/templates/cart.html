@@ -3,7 +3,7 @@
 
 {% block content %}
 <!-- Cart Page (Bandeh Shop - Responsive 2-column on desktop)
-     Amber accent: #d97706, dark theme default, light theme supported. -->
+     Warm cream light theme (default) with amber-orange accent. -->
 
 <!-- Back to catalog navigation -->
 <div class="mb-4">
@@ -19,12 +19,12 @@
 
 <!-- Page Title -->
 <div class="flex items-center justify-between mb-4">
-  <h1 class="text-2xl lg:text-3xl font-extrabold theme-text-main">سبد خرید</h1>
+  <h1 class="text-2xl lg:text-3xl font-bold theme-text-main">سبد خرید</h1>
   <span id="cart-item-count-badge" class="text-xs theme-badge px-2.5 py-1 rounded-lg font-semibold" style="display:none"></span>
 </div>
 
 <!-- Empty Cart State -->
-<div id="cart-empty-state" class="theme-bg-card theme-border border rounded-2xl p-6 lg:p-12 text-center" style="display:none">
+<div id="cart-empty-state" class="theme-bg-card theme-border border rounded-2xl p-6 lg:p-12 text-center theme-card-shadow" style="display:none">
   <div class="w-16 h-16 rounded-2xl theme-bg-card-subtle theme-border border mx-auto flex items-center justify-center mb-4">
     <svg class="w-8 h-8 theme-accent opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
@@ -50,18 +50,20 @@
   </div>
 
   <!-- Cart Summary Card (Column 2 in RTL: left side, 1/3 width, sticky) -->
-  <div id="cart-summary" class="theme-bg-card theme-border border rounded-2xl p-4 sm:p-5 lg:col-span-1 lg:sticky lg:top-24">
+  <div id="cart-summary" class="theme-bg-card theme-border border rounded-2xl p-4 sm:p-5 lg:col-span-1 lg:sticky lg:top-24 theme-card-shadow">
     <div class="flex items-baseline justify-between mb-4 pb-3 border-b theme-border">
       <span class="text-sm font-semibold theme-text-muted">مبلغ کل خرید:</span>
       <div class="flex items-baseline gap-1.5">
-        <span id="cart-total-price" class="theme-accent font-black text-2xl sm:text-3xl">۰</span>
+        <span id="cart-total-price" class="theme-accent font-bold text-2xl sm:text-3xl">۰</span>
         <span class="text-xs theme-text-muted font-medium">تومان</span>
       </div>
     </div>
 
     <!-- Assurance item -->
     <div class="flex items-center gap-2 mb-4 text-xs theme-text-muted">
-      <span class="theme-accent text-sm">🚚</span>
+      <span class="theme-accent shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 6h11v10H3zM14 9h4l3 3v4h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+      </span>
       <span>ارسال سریع و ضمانت اصالت کالا توسط {{ site.settings.site_title }}</span>
     </div>
 

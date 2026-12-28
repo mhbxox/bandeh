@@ -426,6 +426,28 @@ class CraftbyteLayoutTests(unittest.TestCase):
         # Cart never falls back to an unrelated appliance photo.
         self.assertNotIn('return "/static/img/product-fridge.jpg"', cart_js)
 
+    def test_browse_and_account_pages_use_new_design(self) -> None:
+        """Categories/category/search/account/orders/legal pages: no emoji UI,
+        no appliance test-photo fallbacks, shared warm card shadow class."""
+        names = (
+            "categories.html", "category.html", "search.html", "_search_live.html",
+            "account.html", "orders.html", "order_detail.html", "legal_page.html",
+            "contact.html", "404.html", "500.html",
+        )
+        for name in names:
+            text = (APP_DIR / "templates" / name).read_text(encoding="utf-8")
+            for emoji in ("🎉", "🔍", "☎", "📍"):
+                self.assertNotIn(emoji, text, f"{name} still has an emoji: {emoji}")
+            if name != "_search_live.html":
+                # _search_live mentions the test filenames only to exclude them.
+                self.assertNotIn("product-fridge.jpg", text, name)
+                self.assertNotIn("product-tv.jpg", text, name)
+                self.assertNotIn("product-washer.jpg", text, name)
+            else:
+                self.assertNotIn('src="/static/img/product-', text, name)
+            if name != "_search_live.html":
+                self.assertIn("theme-card-shadow", text, name)
+
     def test_stepper_in_shop_js(self) -> None:
         """shop.js builds a quantity stepper (- qty +) for add-to-cart
         buttons on listing pages, restoring the + button at qty 0."""

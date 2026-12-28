@@ -4,7 +4,7 @@
 
 {% block content %}
 <!-- Category Listing Page (Bandeh Shop - Responsive Grid on Desktop)
-     Amber accent: #d97706, dark theme default, light theme supported. -->
+     Warm cream light theme (default) with amber-orange accent. -->
 
 <!-- Breadcrumbs & Category Header -->
 <div class="mb-5">
@@ -16,12 +16,12 @@
     <span class="theme-text-main font-medium">{{ category.name }}</span>
   </div>
 
-  <div class="theme-bg-card theme-border border rounded-2xl p-5 sm:p-6 mb-6">
+  <div class="theme-bg-card theme-border border rounded-2xl p-5 sm:p-6 mb-6 theme-card-shadow">
     <div class="inline-flex items-center gap-2 theme-badge px-2.5 py-0.5 rounded-full text-xs font-semibold mb-2">
       <span class="w-1.5 h-1.5 rounded-full theme-btn-accent"></span>
       <span>دسته‌بندی محصولات</span>
     </div>
-    <h1 class="text-xl sm:text-2xl lg:text-3xl font-black theme-text-main mb-1.5">
+    <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold theme-text-main mb-1.5">
       {{ category.name }}
     </h1>
     {% if category.description %}
@@ -49,26 +49,25 @@
 {% if products %}
 <div class="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-3 xl:grid-cols-4 lg:gap-5">
   {% for p in products %}
-  {% if p.image_path %}
-    {% set cat_prod_img = '/uploads/' ~ p.image_path %}
-  {% elif 'fridge' in p.name.lower() or 'یخچال' in p.name %}
-    {% set cat_prod_img = '/static/img/product-fridge.jpg' %}
-  {% elif 'tv' in p.name.lower() or 'تلویزیون' in p.name %}
-    {% set cat_prod_img = '/static/img/product-tv.jpg' %}
-  {% elif 'wash' in p.name.lower() or 'لباسشویی' in p.name %}
-    {% set cat_prod_img = '/static/img/product-washer.jpg' %}
-  {% else %}
-    {% set cat_prod_img = '/static/img/product-fridge.jpg' %}
-  {% endif %}
-  <div class="theme-bg-card theme-border border rounded-2xl p-4 flex flex-col justify-between hover:border-neutral-700 transition-colors">
+  <div class="theme-bg-card theme-border border rounded-2xl p-4 flex flex-col justify-between hover-theme-border theme-card-shadow">
     <div>
-      <!-- Image: a link to the product page (fills whole box, object-cover) -->
+      <!-- Image: a link to the product page (fills whole box, object-cover).
+           No photo in Directus means the neutral placeholder, never an
+           unrelated appliance test photo. -->
       <a href="/products/{{ p.id }}"
          hx-get="/products/{{ p.id }}"
          hx-target="main"
          hx-push-url="true"
          class="theme-bg-card-subtle theme-border border rounded-xl h-40 sm:h-44 mb-3.5 overflow-hidden block">
-        <img src="{{ cat_prod_img }}" alt="{{ p.name }}" class="w-full h-full object-cover">
+        {% if p.image_path %}
+        <img src="/uploads/{{ p.image_path }}" alt="{{ p.name }}" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover">
+        {% else %}
+        <div class="best-card-media-empty" aria-hidden="true">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 8h12l1 12H5L6 8zM9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+        </div>
+        {% endif %}
       </a>
 
       <!-- Title and tag -->
@@ -108,7 +107,7 @@
     <div class="flex items-center justify-between pt-3 border-t theme-border mt-2">
       {% set cp = p.price_toman | compact_price %}
       <div class="flex items-baseline gap-1">
-        <span class="theme-accent font-black text-lg sm:text-xl">{{ cp.value }}</span>
+        <span class="theme-accent font-bold text-lg sm:text-xl">{{ cp.value }}</span>
         {% if cp.unit %}<span class="theme-text-muted text-xs">{{ cp.unit }}</span>{% endif %}
         <span class="theme-text-muted text-xs">تومان</span>
       </div>
@@ -126,7 +125,7 @@
 
 {% else %}
 <!-- Empty State -->
-<div class="theme-bg-card theme-border border rounded-2xl p-8 lg:p-14 text-center my-6">
+<div class="theme-bg-card theme-border border rounded-2xl p-8 lg:p-14 text-center my-6 theme-card-shadow">
   <div class="w-16 h-16 rounded-full theme-bg-card-subtle mx-auto flex items-center justify-center mb-3">
     <svg class="w-8 h-8 theme-text-muted opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>

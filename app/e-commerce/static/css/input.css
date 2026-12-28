@@ -139,6 +139,14 @@
   border-color: var(--border-focus);
 }
 
+/* Shared card hover: accent border (works in both themes). */
+.hover-theme-border {
+  transition: border-color 150ms ease;
+}
+.hover-theme-border:hover {
+  border-color: var(--border-focus);
+}
+
 /* Best sellers: horizontally scrollable category tabs + product cards. */
 .best-head {
   display: flex;

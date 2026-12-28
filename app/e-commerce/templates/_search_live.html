@@ -7,8 +7,17 @@
        hx-push-url="true"
        class="search-result-item flex items-center justify-between gap-3 p-2 rounded-xl hover:theme-bg-card-subtle transition-colors group text-right">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-lg theme-bg-card-subtle theme-border border overflow-hidden shrink-0">
-          <img src="{{ item.image_url }}" alt="{{ item.name }}" class="w-full h-full object-cover">
+        {% set live_img = item.image_url if item.image_url and 'product-fridge.jpg' not in item.image_url and 'product-tv.jpg' not in item.image_url and 'product-washer.jpg' not in item.image_url else '' %}
+        <div class="best-card-img w-10 h-10 rounded-lg theme-bg-card-subtle theme-border border shrink-0">
+          {% if live_img %}
+          <img src="{{ live_img }}" alt="{{ item.name }}" width="80" height="80" loading="lazy" decoding="async" class="w-full h-full object-cover">
+          {% else %}
+          <div class="best-card-media-empty" aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 8h12l1 12H5L6 8zM9 8V6a3 3 0 0 1 6 0v2"/>
+            </svg>
+          </div>
+          {% endif %}
         </div>
         <div class="min-w-0 text-right">
           <div class="text-xs font-bold theme-text-main truncate group-hover:theme-accent transition-colors">{{ item.name }}</div>

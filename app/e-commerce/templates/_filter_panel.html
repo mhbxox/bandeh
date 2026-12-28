@@ -26,7 +26,7 @@
       hx-get="{{ filter_action }}" hx-target="main" hx-push-url="true"
       hx-trigger="change, submit"
       data-filter-panel
-      class="theme-bg-card theme-border border rounded-2xl p-4 sm:p-5 mb-6 space-y-4">
+      class="theme-bg-card theme-border border rounded-2xl p-4 sm:p-5 mb-6 space-y-4 theme-card-shadow">
   {% for name, value in filter_extra_hidden %}
   <input type="hidden" name="{{ name }}" value="{{ value }}">
   {% endfor %}
@@ -38,7 +38,7 @@
        hx-get="{{ filter_clear_url }}"
        hx-target="main"
        hx-push-url="true"
-       class="theme-btn-secondary rounded-full px-3 py-1.5 text-xs font-semibold">پاک کردن فیلترها</a>
+       class="theme-btn-secondary rounded-full px-3 py-1.5 min-h-[44px] inline-flex items-center text-xs font-semibold">پاک کردن فیلترها</a>
     {% endif %}
   </div>
 
@@ -50,7 +50,7 @@
     <legend class="text-xs font-bold theme-text-main mb-2">{{ group.label }}{% if group.unit %} ({{ group.unit }}){% endif %}</legend>
     <div class="flex flex-wrap items-center gap-2">
       {% for v in group.options %}
-      <label class="flex items-center gap-1.5 theme-btn-secondary rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer">
+      <label class="flex items-center gap-1.5 theme-btn-secondary rounded-full px-3 py-1.5 min-h-[44px] text-xs font-semibold cursor-pointer">
         <input type="checkbox"
                name="spec_{{ group.key }}"
                value="{{ v }}"

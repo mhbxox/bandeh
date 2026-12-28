@@ -3,7 +3,7 @@
 
 {% block content %}
 <!-- Contact Us (Bandeh Shop - Responsive 2-column on desktop)
-     Amber accent: #d97706, dark theme default, light theme supported. -->
+     Warm cream light theme (default) with amber-orange accent. -->
 
 <div class="mb-5">
   <div class="flex items-center gap-1.5 text-xs theme-text-muted mb-2">
@@ -12,12 +12,12 @@
     <span class="theme-text-main font-medium">تماس با ما</span>
   </div>
 
-  <div class="theme-bg-card theme-border border rounded-2xl p-5 sm:p-6 mb-5">
+  <div class="theme-bg-card theme-border border rounded-2xl p-5 sm:p-6 mb-5 theme-card-shadow">
     <div class="inline-flex items-center gap-2 theme-badge px-2.5 py-0.5 rounded-full text-xs font-semibold mb-2">
       <span class="w-1.5 h-1.5 rounded-full theme-btn-accent"></span>
       <span>پاسخگویی و پشتیبانی</span>
     </div>
-    <h1 class="text-xl sm:text-2xl lg:text-3xl font-black theme-text-main mb-1.5">
+    <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold theme-text-main mb-1.5">
       تماس با فروشگاه بنده
     </h1>
     <p class="text-xs sm:text-sm theme-text-muted leading-relaxed">
@@ -29,10 +29,12 @@
 <!-- 2-column layout on desktop: Contact info right, Address & orders link left -->
 <div class="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-6">
   <!-- Contact Info Cards -->
-  <div class="theme-bg-card theme-border border rounded-2xl p-4 sm:p-6 flex flex-col justify-between">
+  <div class="theme-bg-card theme-border border rounded-2xl p-4 sm:p-6 flex flex-col justify-between theme-card-shadow">
     <div>
       <h2 class="font-bold theme-text-main text-sm sm:text-base mb-3 pb-2 border-b theme-border flex items-center gap-2">
-        <span class="theme-accent">☎</span>
+        <span class="w-8 h-8 rounded-full theme-bg-accent-soft flex items-center justify-center theme-accent shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 0 1 2-2h2l2 5-2.5 1.5a12 12 0 0 0 5 5L13 12l5 2v2a2 2 0 0 1-2 2A16 16 0 0 1 3 5z"/></svg>
+        </span>
         <span>اطلاعات تماس</span>
       </h2>
       <div class="space-y-3.5 text-xs sm:text-sm">
@@ -53,9 +55,11 @@
   </div>
 
   <div class="space-y-4">
-    <div class="theme-bg-card theme-border border rounded-2xl p-4 sm:p-6">
+    <div class="theme-bg-card theme-border border rounded-2xl p-4 sm:p-6 theme-card-shadow">
       <h2 class="font-bold theme-text-main text-sm sm:text-base mb-3 pb-2 border-b theme-border flex items-center gap-2">
-        <span class="theme-accent">📍</span>
+        <span class="w-8 h-8 rounded-full theme-bg-accent-soft flex items-center justify-center theme-accent shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+        </span>
         <span>نشانی دفتر مرکزی</span>
       </h2>
       <p class="text-xs sm:text-sm theme-text-main leading-relaxed mb-2 font-medium">
@@ -66,7 +70,7 @@
       </p>
     </div>
 
-    <div class="theme-bg-card theme-border border rounded-2xl p-4 sm:p-6 text-center">
+    <div class="theme-bg-card theme-border border rounded-2xl p-4 sm:p-6 text-center theme-card-shadow">
       <h3 class="font-bold theme-text-main text-sm mb-1">پیگیری سفارش‌های قبلی</h3>
       <p class="text-xs theme-text-muted mb-4">
         برای مشاهده وضعیت سفارش‌های خود می‌توانید به بخش حساب کاربری مراجعه نمایید.
